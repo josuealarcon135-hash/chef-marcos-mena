@@ -23,7 +23,7 @@
     }
   </style>
 </head>
-<body>
+<body data-page-title-key="title.bartender">
 
   <!-- Site Header -->
   <header class="site-header scrolled">
@@ -34,20 +34,25 @@
         </div>
         <div class="brand-text">
           <span class="brand-title">Chef Marcos Mena</span>
-          <span class="brand-subtitle">Executive Private Chef · Costa Rica</span>
+          <span class="brand-subtitle" data-i18n="brand.subtitle">Executive Private Chef · Costa Rica</span>
         </div>
       </a>
 
       <nav class="main-nav">
         <ul class="nav-links">
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="../index.html#services">Services</a></li>
-          <li><a href="../menu/pdf-menu.html">Menu</a></li>
-          <li><a href="../index.html#about">About</a></li>
-          <li><a href="../index.html#faq">FAQ</a></li>
+          <li><a href="../index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="../index.html#services" data-i18n="nav.services">Services</a></li>
+          <li><a href="../menu/pdf-menu.html" data-i18n="nav.menu">Menu</a></li>
+          <li><a href="../index.html#about" data-i18n="nav.about">About</a></li>
+          <li><a href="../index.html#faq" data-i18n="nav.faq">FAQ</a></li>
           <li><a href="https://wa.me/50660811676" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
-        <a href="../reserve.html" class="btn btn-nav-reserve">RESERVE</a>
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <a href="../reserve.html" class="btn btn-nav-reserve" data-i18n="nav.reserve">RESERVE</a>
         <button class="mobile-toggle" aria-label="Toggle Navigation">☰</button>
       </nav>
     </div>
@@ -57,13 +62,13 @@
   <section class="service-subpage-hero">
     <img src="../assets/images/real_sunset_cocktail_ceviche.jpg" alt="Bartender and Mixology in Manuel Antonio">
     <div class="hero-inner">
-      <span class="service-category">Villa Dining Experience</span>
-      <h1>Bartender & Mixology</h1>
-      <p style="font-size: 1.1rem; max-width: 650px; margin: 0 auto; color: rgba(255,255,255,0.9);">
+      <span class="service-category" data-i18n="srv.category">Villa Dining Experience</span>
+      <h1 data-i18n="srv.bt.title">Bartender & Mixology</h1>
+      <p style="font-size: 1.1rem; max-width: 650px; margin: 0 auto; color: rgba(255,255,255,0.9);" data-i18n="srv.bt.heroDesc">
         Elevate your villa afternoons and evenings with dedicated professional bartenders crafting hand-squeezed tropical cocktails and poolside refreshments.
       </p>
       <div style="margin-top: 2rem;">
-        <a href="../reserve.html" class="btn btn-gold">RESERVE BARTENDER</a>
+        <a href="../reserve.html" class="btn btn-gold" data-i18n="srv.bt.heroCta">RESERVE BARTENDER</a>
       </div>
     </div>
   </section>
@@ -73,15 +78,15 @@
     <div class="container">
       <div class="service-detail-grid">
         <div class="service-detail-content">
-          <span class="subtitle">Craft Cocktails & Wine</span>
-          <h2>Tropical Libations by the Pool</h2>
-          <p class="lead">
+          <span class="subtitle" data-i18n="srv.bt.sub">Craft Cocktails & Wine</span>
+          <h2 data-i18n="srv.bt.h2">Tropical Libations by the Pool</h2>
+          <p class="lead" data-i18n="srv.bt.lead">
             Nothing compares to sipping an ice-cold, handcrafted tropical cocktail while watching toucans and monkeys in the jungle canopy from your private villa deck.
           </p>
-          <p>
+          <p data-i18n="srv.bt.p1">
             Our dedicated mixologists bring high-end cocktail bar culture directly to your bar counter. We source local organic fruits, freshly pressed sugar cane juice, fresh mint, local passion fruit (maracuyá), ginger infusions, and premium spirits to design a personalized signature cocktail menu for your stay.
           </p>
-          <p>
+          <p data-i18n="srv.bt.p2">
             Whether pairing wines with a multi-course dinner, serving chilled coconut water mocktails to kids, or keeping cold beer and sangria flowing during an afternoon pool party, we take care of all bar prep, glassware, ice, and post-service cleanup.
           </p>
 
@@ -89,29 +94,29 @@
             <div class="service-feature-item">
               <div class="feature-icon-bullet">✓</div>
               <div class="feature-text">
-                <h4>Signature Tropical Cocktails</h4>
-                <p>Passion fruit mojitos, smoked spicy jalapeño margaritas, Costa Rican Guaro sours, and piña coladas.</p>
+                <h4 data-i18n="srv.bt.f1t">Signature Tropical Cocktails</h4>
+                <p data-i18n="srv.bt.f1d">Passion fruit mojitos, smoked spicy jalapeño margaritas, Costa Rican Guaro sours, and piña coladas.</p>
               </div>
             </div>
             <div class="service-feature-item">
               <div class="feature-icon-bullet">✓</div>
               <div class="feature-text">
-                <h4>Artisan Non-Alcoholic Mocktails</h4>
-                <p>Cold-pressed watermelon mint coolers, hibiscus iced tea, and fresh coconut smoothies.</p>
+                <h4 data-i18n="srv.bt.f2t">Artisan Non-Alcoholic Mocktails</h4>
+                <p data-i18n="srv.bt.f2d">Cold-pressed watermelon mint coolers, hibiscus iced tea, and fresh coconut smoothies.</p>
               </div>
             </div>
             <div class="service-feature-item">
               <div class="feature-icon-bullet">✓</div>
               <div class="feature-text">
-                <h4>Turnkey Bar Setup</h4>
-                <p>We provide cocktail shakers, strainers, garnish prep, syrups, and professional poolside service.</p>
+                <h4 data-i18n="srv.bt.f3t">Turnkey Bar Setup</h4>
+                <p data-i18n="srv.bt.f3d">We provide cocktail shakers, strainers, garnish prep, syrups, and professional poolside service.</p>
               </div>
             </div>
           </div>
 
           <div style="display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 2.5rem;">
-            <a href="../reserve.html" class="btn btn-gold">BOOK BARTENDER SERVICE</a>
-            <a href="../menu/pdf-menu.html" class="btn btn-outline-gold">EXPLORE MENU BOOKLET</a>
+            <a href="../reserve.html" class="btn btn-gold" data-i18n="srv.bt.cta">BOOK BARTENDER SERVICE</a>
+            <a href="../menu/pdf-menu.html" class="btn btn-outline-gold" data-i18n="srv.exploreMenu">EXPLORE MENU BOOKLET</a>
           </div>
         </div>
 
@@ -154,36 +159,36 @@
             </div>
             <div class="brand-text">
               <span class="brand-title">Chef Marcos Mena</span>
-              <span class="brand-subtitle">Executive Private Chef · Costa Rica</span>
+              <span class="brand-subtitle" data-i18n="brand.subtitle">Executive Private Chef · Costa Rica</span>
             </div>
           </div>
-          <p>Bespoke private chef culinary services across luxury rental villas, yachts, and private residences in Manuel Antonio, Quepos, and Dominical.</p>
+          <p data-i18n="footer.desc">Bespoke private chef culinary services across luxury rental villas, yachts, and private residences in Manuel Antonio, Quepos, and Dominical.</p>
         </div>
 
         <div class="footer-col">
-          <h4>Navigation</h4>
+          <h4 data-i18n="footer.navTitle">Navigation</h4>
           <ul class="footer-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../index.html#services">Services</a></li>
-            <li><a href="../menu/pdf-menu.html">Gastronomic Menu</a></li>
-            <li><a href="../index.html#about">About Chef Marcos</a></li>
-            <li><a href="../reserve.html">Make a Reservation</a></li>
+            <li><a href="../index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="../index.html#services" data-i18n="nav.services">Services</a></li>
+            <li><a href="../menu/pdf-menu.html" data-i18n="footer.gastronomicMenu">Gastronomic Menu</a></li>
+            <li><a href="../index.html#about" data-i18n="footer.aboutChefMarcos">About Chef Marcos</a></li>
+            <li><a href="../reserve.html" data-i18n="footer.makeReservation">Make a Reservation</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Services</h4>
+          <h4 data-i18n="footer.servicesTitle">Services</h4>
           <ul class="footer-links">
-            <li><a href="breakfast-lunch.html">Breakfast & Lunch</a></li>
-            <li><a href="dinner.html">Sunset Plated Dinner</a></li>
-            <li><a href="events.html">Events & Celebrations</a></li>
-            <li><a href="bartender.html">Bartender & Mixology</a></li>
-            <li><a href="grocery-shopping.html">Grocery Villa Stocking</a></li>
+            <li><a href="breakfast-lunch.html" data-i18n="footer.breakfastLunch">Breakfast & Lunch</a></li>
+            <li><a href="dinner.html" data-i18n="footer.sunsetDinner">Sunset Plated Dinner</a></li>
+            <li><a href="events.html" data-i18n="footer.events">Events & Celebrations</a></li>
+            <li><a href="bartender.html" data-i18n="footer.bartender">Bartender & Mixology</a></li>
+            <li><a href="grocery-shopping.html" data-i18n="footer.grocery">Grocery Villa Stocking</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Connect Directly</h4>
+          <h4 data-i18n="footer.connectTitle">Connect Directly</h4>
           <div class="footer-contact-item">
             <span class="icon">📍</span>
             <span>Manuel Antonio & Quepos, Puntarenas, Costa Rica</span>
@@ -204,8 +209,8 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Chef Marcos Mena Viales. All Rights Reserved. Luxury Villa Dining Experience.</p>
-        <button class="back-to-top-btn">TOP ↑</button>
+        <p data-i18n="footer.copyright">&copy; 2026 Chef Marcos Mena Viales. All Rights Reserved. Luxury Villa Dining Experience.</p>
+        <button class="back-to-top-btn" data-i18n="footer.top">TOP ↑</button>
       </div>
     </div>
   </footer>

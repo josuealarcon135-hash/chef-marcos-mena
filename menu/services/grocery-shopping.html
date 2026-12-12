@@ -23,7 +23,7 @@
     }
   </style>
 </head>
-<body>
+<body data-page-title-key="title.grocery">
 
   <!-- Site Header -->
   <header class="site-header scrolled">
@@ -34,20 +34,25 @@
         </div>
         <div class="brand-text">
           <span class="brand-title">Chef Marcos Mena</span>
-          <span class="brand-subtitle">Executive Private Chef · Costa Rica</span>
+          <span class="brand-subtitle" data-i18n="brand.subtitle">Executive Private Chef · Costa Rica</span>
         </div>
       </a>
 
       <nav class="main-nav">
         <ul class="nav-links">
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="../index.html#services">Services</a></li>
-          <li><a href="../menu/pdf-menu.html">Menu</a></li>
-          <li><a href="../index.html#about">About</a></li>
-          <li><a href="../index.html#faq">FAQ</a></li>
+          <li><a href="../index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="../index.html#services" data-i18n="nav.services">Services</a></li>
+          <li><a href="../menu/pdf-menu.html" data-i18n="nav.menu">Menu</a></li>
+          <li><a href="../index.html#about" data-i18n="nav.about">About</a></li>
+          <li><a href="../index.html#faq" data-i18n="nav.faq">FAQ</a></li>
           <li><a href="https://wa.me/50660811676" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
-        <a href="../reserve.html" class="btn btn-nav-reserve">RESERVE</a>
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <a href="../reserve.html" class="btn btn-nav-reserve" data-i18n="nav.reserve">RESERVE</a>
         <button class="mobile-toggle" aria-label="Toggle Navigation">☰</button>
       </nav>
     </div>
@@ -57,13 +62,13 @@
   <section class="service-subpage-hero">
     <img src="../assets/images/real_tropical_fruit_pineapple.jpg" alt="Villa Grocery Pre-Stocking in Manuel Antonio">
     <div class="hero-inner">
-      <span class="service-category">Villa Dining Experience</span>
-      <h1>Villa Grocery Pre-Stocking</h1>
-      <p style="font-size: 1.1rem; max-width: 650px; margin: 0 auto; color: rgba(255,255,255,0.9);">
+      <span class="service-category" data-i18n="srv.category">Villa Dining Experience</span>
+      <h1 data-i18n="srv.gr.title">Villa Grocery Pre-Stocking</h1>
+      <p style="font-size: 1.1rem; max-width: 650px; margin: 0 auto; color: rgba(255,255,255,0.9);" data-i18n="srv.gr.heroDesc">
         Step into your rental villa and immediately start your vacation. Enjoy cold drinks, artisan snacks, and a refrigerator brimming with fresh local produce upon arrival.
       </p>
       <div style="margin-top: 2rem;">
-        <a href="../reserve.html" class="btn btn-gold">REQUEST VILLA STOCKING</a>
+        <a href="../reserve.html" class="btn btn-gold" data-i18n="srv.gr.heroCta">REQUEST VILLA STOCKING</a>
       </div>
     </div>
   </section>
@@ -73,15 +78,15 @@
     <div class="container">
       <div class="service-detail-grid">
         <div class="service-detail-content">
-          <span class="subtitle">Effortless Arrival Experience</span>
-          <h2>Skip the Supermarket Lines on Vacation</h2>
-          <p class="lead">
+          <span class="subtitle" data-i18n="srv.gr.sub">Effortless Arrival Experience</span>
+          <h2 data-i18n="srv.gr.h2">Skip the Supermarket Lines on Vacation</h2>
+          <p class="lead" data-i18n="srv.gr.lead">
             After a long flight into San José and the scenic drive down to Quepos/Manuel Antonio, the last thing you want is spending your first vacation afternoon navigating crowded grocery stores.
           </p>
-          <p>
+          <p data-i18n="srv.gr.p1">
             With Chef Marcos Mena’s villa pre-stocking service, send us your customized grocery checklist ahead of time. Our culinary team shops at the premier local farmers' markets (*feria del agricultor*), specialty butchers, and organic stores in Quepos to ensure your villa is completely outfitted prior to your check-in.
           </p>
-          <p>
+          <p data-i18n="srv.gr.p2">
             From chilled Imperial beers, crisp Sauvignon Blanc, and local tropical juices to organic snacks, coffee beans, artisan chips, salsa, guacamole, and kid-approved favorites, your kitchen will be stocked and organized cleanly.
           </p>
 
@@ -89,29 +94,29 @@
             <div class="service-feature-item">
               <div class="feature-icon-bullet">✓</div>
               <div class="feature-text">
-                <h4>Customized Shopping Checklist</h4>
-                <p>Provide your specific preferred brands, dairy-free milks, snacks, wine, beer, and pantry staples.</p>
+                <h4 data-i18n="srv.gr.f1t">Customized Shopping Checklist</h4>
+                <p data-i18n="srv.gr.f1d">Provide your specific preferred brands, dairy-free milks, snacks, wine, beer, and pantry staples.</p>
               </div>
             </div>
             <div class="service-feature-item">
               <div class="feature-icon-bullet">✓</div>
               <div class="feature-text">
-                <h4>Hand-Inspected Farmers Market Freshness</h4>
-                <p>Ripest tropical fruits, fresh avocados, artisanal breads, and locally roasted whole-bean coffee.</p>
+                <h4 data-i18n="srv.gr.f2t">Hand-Inspected Farmers Market Freshness</h4>
+                <p data-i18n="srv.gr.f2d">Ripest tropical fruits, fresh avocados, artisanal breads, and locally roasted whole-bean coffee.</p>
               </div>
             </div>
             <div class="service-feature-item">
               <div class="feature-icon-bullet">✓</div>
               <div class="feature-text">
-                <h4>Pre-Arrival Villa Coordination</h4>
-                <p>We work directly with your villa property manager to stock your fridge neatly before you walk in the door.</p>
+                <h4 data-i18n="srv.gr.f3t">Pre-Arrival Villa Coordination</h4>
+                <p data-i18n="srv.gr.f3d">We work directly with your villa property manager to stock your fridge neatly before you walk in the door.</p>
               </div>
             </div>
           </div>
 
           <div style="display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 2.5rem;">
-            <a href="../reserve.html" class="btn btn-gold">RESERVE PRE-STOCKING</a>
-            <a href="../menu/pdf-menu.html" class="btn btn-outline-gold">EXPLORE MENU BOOKLET</a>
+            <a href="../reserve.html" class="btn btn-gold" data-i18n="srv.gr.cta">RESERVE PRE-STOCKING</a>
+            <a href="../menu/pdf-menu.html" class="btn btn-outline-gold" data-i18n="srv.exploreMenu">EXPLORE MENU BOOKLET</a>
           </div>
         </div>
 
@@ -154,36 +159,36 @@
             </div>
             <div class="brand-text">
               <span class="brand-title">Chef Marcos Mena</span>
-              <span class="brand-subtitle">Executive Private Chef · Costa Rica</span>
+              <span class="brand-subtitle" data-i18n="brand.subtitle">Executive Private Chef · Costa Rica</span>
             </div>
           </div>
-          <p>Bespoke private chef culinary services across luxury rental villas, yachts, and private residences in Manuel Antonio, Quepos, and Dominical.</p>
+          <p data-i18n="footer.desc">Bespoke private chef culinary services across luxury rental villas, yachts, and private residences in Manuel Antonio, Quepos, and Dominical.</p>
         </div>
 
         <div class="footer-col">
-          <h4>Navigation</h4>
+          <h4 data-i18n="footer.navTitle">Navigation</h4>
           <ul class="footer-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../index.html#services">Services</a></li>
-            <li><a href="../menu/pdf-menu.html">Gastronomic Menu</a></li>
-            <li><a href="../index.html#about">About Chef Marcos</a></li>
-            <li><a href="../reserve.html">Make a Reservation</a></li>
+            <li><a href="../index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="../index.html#services" data-i18n="nav.services">Services</a></li>
+            <li><a href="../menu/pdf-menu.html" data-i18n="footer.gastronomicMenu">Gastronomic Menu</a></li>
+            <li><a href="../index.html#about" data-i18n="footer.aboutChefMarcos">About Chef Marcos</a></li>
+            <li><a href="../reserve.html" data-i18n="footer.makeReservation">Make a Reservation</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Services</h4>
+          <h4 data-i18n="footer.servicesTitle">Services</h4>
           <ul class="footer-links">
-            <li><a href="breakfast-lunch.html">Breakfast & Lunch</a></li>
-            <li><a href="dinner.html">Sunset Plated Dinner</a></li>
-            <li><a href="events.html">Events & Celebrations</a></li>
-            <li><a href="bartender.html">Bartender & Mixology</a></li>
-            <li><a href="grocery-shopping.html">Grocery Villa Stocking</a></li>
+            <li><a href="breakfast-lunch.html" data-i18n="footer.breakfastLunch">Breakfast & Lunch</a></li>
+            <li><a href="dinner.html" data-i18n="footer.sunsetDinner">Sunset Plated Dinner</a></li>
+            <li><a href="events.html" data-i18n="footer.events">Events & Celebrations</a></li>
+            <li><a href="bartender.html" data-i18n="footer.bartender">Bartender & Mixology</a></li>
+            <li><a href="grocery-shopping.html" data-i18n="footer.grocery">Grocery Villa Stocking</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Connect Directly</h4>
+          <h4 data-i18n="footer.connectTitle">Connect Directly</h4>
           <div class="footer-contact-item">
             <span class="icon">📍</span>
             <span>Manuel Antonio & Quepos, Puntarenas, Costa Rica</span>
@@ -204,8 +209,8 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Chef Marcos Mena Viales. All Rights Reserved. Luxury Villa Dining Experience.</p>
-        <button class="back-to-top-btn">TOP ↑</button>
+        <p data-i18n="footer.copyright">&copy; 2026 Chef Marcos Mena Viales. All Rights Reserved. Luxury Villa Dining Experience.</p>
+        <button class="back-to-top-btn" data-i18n="footer.top">TOP ↑</button>
       </div>
     </div>
   </footer>

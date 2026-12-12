@@ -180,13 +180,31 @@ document.addEventListener('DOMContentLoaded', () => {
       const servicesText = selectedServices.length > 0 ? selectedServices.join(', ') : 'Custom Dining Experience';
 
       if (!name || !phone || !villa || !dates) {
-        alert('Please fill in the required fields (Name, Phone/WhatsApp, Villa Location, and Dates).');
+        const lang = localStorage.getItem('chef_marcos_lang') || 'en';
+        alert(lang === 'es'
+          ? 'Por favor completa los campos obligatorios (Nombre, Teléfono/WhatsApp, Ubicación de la Villa y Fechas).'
+          : 'Please fill in the required fields (Name, Phone/WhatsApp, Villa Location, and Dates).');
         return;
       }
 
+      const lang = localStorage.getItem('chef_marcos_lang') || 'en';
+
       // Build structured WhatsApp message
-      const message = 
-`🌟 *NEW PRIVATE CHEF RESERVATION INQUIRY* 🌟
+      const message = lang === 'es'
+        ? `🌟 *NUEVA SOLICITUD DE RESERVA — CHEF PRIVADO* 🌟
+
+👤 *Cliente:* ${name}
+📱 *Teléfono / WhatsApp:* ${phone}
+📧 *Correo:* ${email || 'No proporcionado'}
+🏡 *Villa / Ubicación:* ${villa}
+📅 *Fecha(s) del Servicio:* ${dates}
+🍽️ *Servicio Solicitado:* ${servicesText}
+👥 *Número de Huéspedes:* ${adults} Adultos, ${children} Niños
+🥗 *Restricciones Dietéticas / Alergias:* ${dietary === 'None reported' ? 'Ninguna reportada' : dietary}
+📝 *Solicitudes Especiales / Notas:* ${comments === 'None' ? 'Ninguna' : comments}
+
+✨ _Enviado desde el Sitio Web Oficial de Chef Marcos Mena_`
+        : `🌟 *NEW PRIVATE CHEF RESERVATION INQUIRY* 🌟
 
 👤 *Client:* ${name}
 📱 *Phone / WhatsApp:* ${phone}
@@ -207,6 +225,314 @@ document.addEventListener('DOMContentLoaded', () => {
       // Open WhatsApp in new window/tab
       window.open(whatsappUrl, '_blank');
     });
+  }
+
+  // 7. Bilingual Language Switcher (EN / ES)
+  const ES_TRANSLATIONS = {
+    // Shared Header & Footer
+    'brand.subtitle': 'Chef Privado Ejecutivo · Costa Rica',
+    'nav.home': 'Inicio',
+    'nav.services': 'Servicios',
+    'nav.menu': 'Menú',
+    'nav.aboutChef': 'Sobre el Chef',
+    'nav.about': 'Nosotros',
+    'nav.faq': 'Preguntas',
+    'nav.reserve': 'RESERVAR',
+    'footer.desc': 'Servicios exclusivos de chef privado para villas de lujo, yates y residencias privadas en Manuel Antonio, Quepos y Dominical.',
+    'footer.navTitle': 'Navegación',
+    'footer.gastronomicMenu': 'Menú Gastronómico',
+    'footer.aboutChefMarcos': 'Sobre Chef Marcos',
+    'footer.makeReservation': 'Hacer una Reserva',
+    'footer.servicesTitle': 'Servicios',
+    'footer.breakfastLunch': 'Desayuno y Almuerzo',
+    'footer.sunsetDinner': 'Cena al Atardecer',
+    'footer.events': 'Eventos y Celebraciones',
+    'footer.bartender': 'Bartender y Mixología',
+    'footer.grocery': 'Abastecimiento de Villa',
+    'footer.connectTitle': 'Contacto Directo',
+    'footer.copyright': '© 2026 Chef Marcos Mena Viales. Todos los derechos reservados. Experiencia Gastronómica en Villas de Lujo.',
+    'footer.top': 'ARRIBA ↑',
+
+    // Page Titles
+    'title.home': 'Chef Marcos Mena — Experiencia de Chef Privado | Manuel Antonio y Quepos',
+    'title.reserve': 'Reserva tu Experiencia Privada — Chef Marcos Mena',
+    'title.breakfast': 'Desayuno y Almuerzo en Villa — Chef Marcos Mena | Manuel Antonio',
+    'title.dinner': 'Cena Gourmet al Atardecer — Chef Marcos Mena | Manuel Antonio',
+    'title.events': 'Eventos y Celebraciones en Villa — Chef Marcos Mena | Manuel Antonio',
+    'title.bartender': 'Bartender y Mixología en Villa — Chef Marcos Mena | Manuel Antonio',
+    'title.grocery': 'Compras y Abastecimiento de Villa — Chef Marcos Mena | Manuel Antonio',
+
+    // Home — Hero & Welcome
+    'hero.title': 'Servicios Exclusivos de Chef Privado',
+    'welcome.subtitle': 'Experiencia Gastronómica',
+    'welcome.lead': 'Bienvenido a nuestra experiencia de cocina privada. Es un placer crear un viaje culinario inolvidable diseñado a la medida de tu villa en Costa Rica.',
+
+    // Home — Photobanner Captions
+    'banner.lobster': 'Colas de Langosta Jumbo',
+    'banner.crispyFish': 'Pescado Crocante y Yuca',
+    'banner.salad': 'Ensalada Tropical de Villa',
+    'banner.filet': 'Filet Mignon y Cortes',
+    'banner.taco': 'Fiesta de Tacos en Villa',
+    'banner.flambe': 'Show de Bananos Flameados',
+    'banner.breakfast': 'Desayuno Gourmet en Villa',
+    'banner.snapper': 'Pargo Rojo y Camarones',
+    'banner.surfTurf': 'Plato Surf & Turf',
+    'banner.ceviche': 'Ceviche del Pacífico y Palmito',
+    'banner.shrimp': 'Camarones Jumbo al Ajillo',
+    'banner.sunset': 'Cócteles al Atardecer',
+
+    // Home — Services Section
+    'services.subtitle': 'Experiencia Gastronómica',
+    'services.title': 'NUESTROS SERVICIOS',
+    'services.lead': 'Descubre nuestras experiencias culinarias personalizadas para tu villa o evento privado. Pasa el cursor o toca cada tarjeta para ver más.',
+    'card.hint': 'Toca o pasa el cursor para ver más →',
+    'card.more': 'VER MÁS +',
+
+    'card.breakfast.title': 'Desayuno y Almuerzo',
+    'card.breakfast.subtitle': 'Mañanas y Mediodías de Lujo',
+    'card.breakfast.desc': 'Desde café de altura, frutas tropicales frescas y Gallo Pinto hasta ceviche junto a la piscina y ensaladas artesanales.',
+
+    'card.dinner.title': 'Alta Cocina / Cenas',
+    'card.dinner.backTitle': 'Cenas al Atardecer',
+    'card.dinner.subtitle': 'Elegancia en Varios Tiempos',
+    'card.dinner.desc': 'Pesca fresca de Marina Pez Vela, colas de langosta a la parrilla, cortes Angus prime, pasta artesanal y postres flameados en vivo.',
+
+    'card.events.title': 'Eventos y Celebraciones',
+    'card.events.subtitle': 'Fiestas, Cumpleaños y Bodas',
+    'card.events.desc': 'Barras gourmet de tacos, estaciones de sushi en vivo, pizzas artesanales al horno y banquetes junto a la piscina.',
+
+    'card.bartender.title': 'Bartender y Mixología',
+    'card.bartender.subtitle': 'Cultura de Coctelería',
+    'card.bartender.desc': 'Mojitos de maracuyá, margaritas ahumadas con chile, sangrías frescas, cócteles sin alcohol y maridajes de vinos.',
+
+    'card.grocery.title': 'Compras y Abastecimiento',
+    'card.grocery.subtitle': 'Llegada Sin Estrés',
+    'card.grocery.desc': 'Llega a una villa con el refrigerador completamente surtido de frutas tropicales, quesos artesanales, cervezas frías, vinos y bocadillos.',
+
+    // Home — Menu Showcase
+    'menu.text': 'Explora nuestro variado menú, que ofrece una experiencia gastronómica de clase mundial para cada ocasión.',
+    'menu.btn': 'MENÚ',
+
+    // Home — About Chef
+    'about.expText': 'Años como Chef Ejecutivo',
+    'about.subtitle': 'El Chef Privado',
+    'about.lead': 'Con raíces en la belleza costera de Quepos, fusionando el alma auténtica costarricense con técnica gastronómica de clase mundial.',
+    'about.p1': 'Nacido y criado junto a las mareas del Pacífico Central, el Chef Marcos Mena cultivó desde joven un profundo respeto por los mariscos de pesca responsable y la agricultura tropical. Durante más de 15 años ha liderado cocinas de alto nivel y cocinado en las villas y yates más prestigiosos de Manuel Antonio.',
+    'about.p2': 'Su filosofía es sencilla: seleccionar únicamente la pesca más fresca que llega cada día a Marina Pez Vela, combinarla con hierbas y productos orgánicos de agricultores locales, y servir cada plato con calidez, fuego en vivo y atención impecable al detalle.',
+    'about.btnReserve': 'RESERVAR CON CHEF MARCOS',
+    'about.btnFb': 'SEGUIR EN FACEBOOK',
+
+    // Home — FAQ
+    'faq.subtitle': 'Consultas Frecuentes',
+    'faq.title': 'PREGUNTAS FRECUENTES',
+    'faq.q1': '¿Cómo funciona el servicio de chef privado en nuestra villa?',
+    'faq.a1': 'El Chef Marcos y su equipo llegan a tu villa de 1.5 a 2 horas antes de la hora acordada con todos los ingredientes frescos, condimentos y utensilios especiales. Preparamos los platillos en la cocina de tu villa, montamos la mesa, servimos cada tiempo y dejamos toda la cocina, estufa y encimeras impecables.',
+    'faq.q2': '¿Cómo se manejan los ingredientes y las compras del súper?',
+    'faq.a2': '¡Nos encargamos del 100% de las compras! Seleccionamos a mano el pescado más fresco de Marina Pez Vela, carnes de primera calidad y productos orgánicos de mercados locales el mismo día del servicio. No tienes que preocuparte por nada.',
+    'faq.q3': '¿Pueden adaptar el menú a alergias severas o preferencias dietéticas?',
+    'faq.a3': 'Por supuesto. Habitualmente adaptamos menús sin gluten, celíacos, sin lácteos, vegetarianos, veganos, alergias a mariscos o nueces y solicitudes estilo kosher. Solo indícanos tus requerimientos al completar la solicitud de reserva.',
+    'faq.q4': '¿Tienen platillos especiales para niños?',
+    'faq.a4': '¡Sí! Nuestro menú de 15 páginas cuenta con una sección dedicada para niños que incluye deditos de pollo crocantes caseros, mini hamburguesas artesanales, mac & cheese, pizzas caseras y brochetas de frutas frescas.',
+    'faq.q5': '¿Cómo aseguro las fechas de mi reserva?',
+    'faq.a5': 'Simplemente haz clic en el botón <strong>RESERVAR</strong> para enviar tus datos. Tu consulta se abrirá directamente en WhatsApp con el Chef Marcos Mena para confirmar disponibilidad, afinar tus preferencias de menú y enviarte tu cotización personalizada.',
+
+    // Reserve Page
+    'reserve.subtitle': 'Reserva de Chef Privado',
+    'reserve.title': 'Reserva tu Experiencia',
+    'reserve.lead': 'Completa los detalles a continuación para consultar disponibilidad en tu villa privada en Manuel Antonio, Quepos o el Pacífico Central de Costa Rica. El Chef Marcos revisará tu solicitud y se pondrá en contacto contigo por WhatsApp.',
+    'reserve.name': 'Nombre Completo',
+    'reserve.namePh': 'ej. Carlos Rodríguez',
+    'reserve.phone': 'Teléfono / WhatsApp',
+    'reserve.phonePh': '+506 8888-0000',
+    'reserve.email': 'Correo Electrónico',
+    'reserve.emailPh': 'carlos@ejemplo.com',
+    'reserve.villa': 'Villa / Lugar de Hospedaje',
+    'reserve.villaPh': 'ej. Villa Punto de Vista, Manuel Antonio',
+    'reserve.dates': 'Fecha(s) Deseada(s) del Servicio',
+    'reserve.datesPh': 'ej. 15 - 18 Nov, 2026 o fecha única',
+    'reserve.guests': 'Número de Huéspedes',
+    'reserve.adultsPh': 'Adultos',
+    'reserve.childrenPh': 'Niños',
+    'reserve.servicesLabel': 'Servicios Deseados',
+    'reserve.srvBreakfast': 'Desayuno y Almuerzo',
+    'reserve.srvDinner': 'Cena al Atardecer / Alta Cocina',
+    'reserve.srvFullDay': 'Servicio de Chef Día Completo',
+    'reserve.srvEvents': 'Evento / Boda / Fiesta',
+    'reserve.srvBartender': 'Bartender y Mixología',
+    'reserve.srvGrocery': 'Compras y Abastecimiento de Villa',
+    'reserve.dietary': 'Restricciones Dietéticas, Alergias o Preferencias',
+    'reserve.dietaryPh': 'ej. 1 persona sin gluten, 1 alergia a mariscos, nos encantan las salsas picantes',
+    'reserve.requests': 'Solicitudes Especiales, Celebraciones o Detalles',
+    'reserve.requestsPh': 'Cuéntale al Chef Marcos sobre tu grupo, cumpleaños o aniversarios, platillos favoritos o detalles de la cocina...',
+    'reserve.submit': 'ENVIAR RESERVA POR WHATSAPP',
+    'reserve.note': '🔒 Conexión directa y personal con el Chef Marcos Mena. Sin cargos automáticos ni comisiones de reserva. Respondemos en pocas horas.',
+
+    // Shared Service Subpage strings
+    'srv.category': 'Experiencia Gastronómica en Villa',
+    'srv.reserveThis': 'RESERVAR ESTE SERVICIO',
+    'srv.exploreMenu': 'EXPLORAR MENÚ COMPLETO',
+
+    // Service: Breakfast & Lunch
+    'srv.bl.title': 'Desayuno y Almuerzo',
+    'srv.bl.heroDesc': 'Despierta en el paraíso con el aroma del café costarricense de altura, frutas tropicales frescas y almuerzos relajados junto a la piscina preparados en tu villa.',
+    'srv.bl.sub': 'Mañanas y Mediodías de Lujo',
+    'srv.bl.h2': 'Un Comienzo de Lujo para Cada Día en Costa Rica',
+    'srv.bl.lead': 'Cada mañana de vacaciones debería ser completamente libre de estrés. Deja que el Chef Marcos Mena se encargue de las compras, la preparación y la mesa mientras te relajas junto a la piscina.',
+    'srv.bl.p1': 'Ya sea que prefieras la auténtica tradición costarricense con <em>Gallo Pinto</em>, plátanos maduros, huevos de campo y queso Turrialba artesanal, o un banquete estilo americano con tostadas francesas de brioche dorado, panqueques esponjosos y tocino ahumado crujiente, adaptamos cada menú al ritmo de tu familia.',
+    'srv.bl.p2': 'Para el almuerzo, disfruta de una cocina ligera y soleada: ceviche fresco del Pacífico marinado en limón, brochetas de mariscos a la parrilla, panes planos artesanales, guacamole casero y ensaladas orgánicas frescas servidas junto a la piscina.',
+    'srv.bl.f1t': 'Menús Matutinos 100% Personalizados',
+    'srv.bl.f1d': 'Adaptados para opciones vegetarianas, sin gluten, veganas, keto y favoritos para niños.',
+    'srv.bl.f2t': 'Ingredientes Frescos de la Granja a la Mesa',
+    'srv.bl.f2d': 'Frutas tropicales orgánicas (papaya, mango, maracuyá), huevos frescos y panes artesanales.',
+    'srv.bl.f3t': 'Montaje y Limpieza Total de Cocina',
+    'srv.bl.f3d': 'Llegamos con ingredientes frescos, servimos a tu grupo y dejamos la cocina impecable.',
+    'srv.bl.cta': 'RESERVAR TUS FECHAS',
+
+    // Service: Dinner
+    'srv.dn.title': 'Cenas al Atardecer',
+    'srv.dn.heroDesc': 'Sumérgete en un viaje culinario de varios tiempos con calidad de restaurante, enmarcado por el legendario atardecer del Pacífico y servido con calidez en tu propia villa.',
+    'srv.dn.sub': 'Elegancia en Varios Tiempos',
+    'srv.dn.h2': 'Un Viaje Gastronómico Inolvidable',
+    'srv.dn.lead': 'Cuando el sol costarricense cae sobre el horizonte del Pacífico, el Chef Marcos Mena transforma la terraza de tu villa en un restaurante privado de primer nivel.',
+    'srv.dn.p1': 'Nuestras cenas celebran la riqueza marina de Quepos y Marina Pez Vela. Saborea tartar de atún aleta amarilla con espuma de aguacate, pargo rojo entero crocante, colas de langosta jumbo a la mantequilla de ajo y cortes Angus prime a la parrilla.',
+    'srv.dn.p2': 'Para cerrar con broche de oro, disfruta del espectáculo en vivo con los postres flameados del Chef Marcos, como Crêpe Suzette con licor cítrico caramelizado o brownies tibios con helado artesanal de vainilla.',
+    'srv.dn.f1t': 'Menús Degustación de 3 a 5 Tiempos',
+    'srv.dn.f1d': 'Entradas, sopa o ensalada, platos fuertes de autor, acompañamientos y postres artesanales.',
+    'srv.dn.f2t': 'Pesca del Día de Marina Pez Vela',
+    'srv.dn.f2d': 'Dorado, atún aleta amarilla, pargo rojo y mariscos jumbo frescos de pesca responsable.',
+    'srv.dn.f3t': 'Servicio Completo de Guante Blanco',
+    'srv.dn.f3d': 'Montaje de mesa, presentación impecable, ritmo perfecto entre tiempos y limpieza total.',
+    'srv.dn.cta': 'RESERVAR FECHA DE CENA',
+
+    // Service: Events
+    'srv.ev.title': 'Eventos y Celebraciones',
+    'srv.ev.heroDesc': 'Desde bodas íntimas en la selva y aniversarios especiales hasta fiestas de cumpleaños junto a la piscina, convertimos tus momentos en recuerdos culinarios inolvidables.',
+    'srv.ev.heroCta': 'PLANEAR TU CELEBRACIÓN',
+    'srv.ev.sub': 'Celebraciones y Reuniones Privadas',
+    'srv.ev.h2': 'Creado para los Momentos Más Especiales',
+    'srv.ev.lead': 'Alquilar una villa de lujo en Costa Rica es sinónimo de celebrar la vida juntos. El Chef Marcos Mena coordina experiencias gastronómicas impecables para grupos de 6 hasta más de 50 personas.',
+    'srv.ev.p1': 'Elige entre estaciones culinarias interactivas en vivo que encantan a invitados de todas las edades:',
+    'srv.ev.li1': '<strong>Fiesta Gourmet de Tacos Costarricenses:</strong> Tortillas de maíz hechas a mano, carne desmechada de cocción lenta, carnitas de cerdo cítricas, pico de gallo fresco, guacamole y salsas tatemadas artesanales.',
+    'srv.ev.li2': '<strong>Estación de Pizza y Pasta Artesanal:</strong> Masa estirada a mano, salsa de tomate San Marzano, mozzarella fresca e ingredientes gourmet recién horneados.',
+    'srv.ev.li3': '<strong>Barra de Sushi del Pacífico y Fusión Asiática:</strong> Rollos de atún fresco, salmón picante crocante, cangrejo California y nigiris preparados al momento.',
+    'srv.ev.li4': '<strong>Banquete BBQ y Mariscos al Aire Libre:</strong> Colas de langosta jumbo, chorizo argentino, cortes de res y vegetales tropicales asados a las brasas.',
+    'srv.ev.f1t': 'Formatos de Servicio Flexibles',
+    'srv.ev.f1d': 'Banquetes emplatados de varios tiempos, servicio estilo familiar o estaciones buffet interactivas.',
+    'srv.ev.f2t': 'Pasteles y Postres Personalizados',
+    'srv.ev.f2d': 'Pasteles de cumpleaños, dulces de aniversario y mesas de postres hechos a pedido.',
+    'srv.ev.f3t': 'Personal Dedicado y Limpieza Total',
+    'srv.ev.f3d': 'Sous chefs, meseros y bartenders según el tamaño de tu grupo para una ejecución perfecta.',
+    'srv.ev.cta': 'RESERVAR FECHA DEL EVENTO',
+
+    // Service: Bartender
+    'srv.bt.title': 'Bartender y Mixología',
+    'srv.bt.heroDesc': 'Eleva tus tardes y noches en la villa con bartenders profesionales dedicados a crear cócteles tropicales con frutas recién exprimidas y bebidas refrescantes junto a la piscina.',
+    'srv.bt.heroCta': 'RESERVAR BARTENDER',
+    'srv.bt.sub': 'Cócteles Artesanales y Vinos',
+    'srv.bt.h2': 'Coctelería Tropical Junto a la Piscina',
+    'srv.bt.lead': 'Nada se compara con disfrutar un cóctel tropical bien frío hecho a mano mientras observas tucanes y monos en la selva desde la terraza de tu villa.',
+    'srv.bt.p1': 'Nuestros mixólogos llevan la cultura de bar de alta gama directamente a tu barra. Seleccionamos frutas orgánicas locales, jugo de caña recién prensado, menta fresca, maracuyá local, infusiones de jengibre y licores premium para diseñar una carta de cócteles personalizada.',
+    'srv.bt.p2': 'Ya sea maridando vinos con una cena de varios tiempos, preparando cócteles sin alcohol con agua de pipa para los niños o manteniendo cervezas frías y sangría durante una tarde de piscina, nos encargamos de toda la preparación, cristalería, hielo y limpieza.',
+    'srv.bt.f1t': 'Cócteles Tropicales de Autor',
+    'srv.bt.f1d': 'Mojitos de maracuyá, margaritas picantes de jalapeño ahumado, Guaro Sours ticos y piñas coladas.',
+    'srv.bt.f2t': 'Mocktails Artesanales Sin Alcohol',
+    'srv.bt.f2d': 'Refrescos prensados en frío de sandía y menta, té frío de jamaica y batidos de coco fresco.',
+    'srv.bt.f3t': 'Montaje de Bar Llave en Mano',
+    'srv.bt.f3d': 'Aportamos cocteleras, coladores, guarniciones, siropes artesanales y servicio profesional.',
+    'srv.bt.cta': 'RESERVAR SERVICIO DE BARTENDER',
+
+    // Service: Grocery Shopping
+    'srv.gr.title': 'Compras y Abastecimiento de Villa',
+    'srv.gr.heroDesc': 'Llega a tu villa y comienza tus vacaciones de inmediato. Disfruta bebidas frías, bocadillos artesanales y un refrigerador lleno de productos locales frescos desde el primer minuto.',
+    'srv.gr.heroCta': 'SOLICITAR ABASTECIMIENTO',
+    'srv.gr.sub': 'Llegada Sin Complicaciones',
+    'srv.gr.h2': 'Evita las Filas del Supermercado en Vacaciones',
+    'srv.gr.lead': 'Después de un largo vuelo a San José y el recorrido hacia Quepos y Manuel Antonio, lo último que deseas es pasar tu primera tarde en supermercados llenos.',
+    'srv.gr.p1': 'Con el servicio de abastecimiento previo del Chef Marcos Mena, solo envíanos tu lista personalizada con anticipación. Nuestro equipo compra en las mejores ferias del agricultor, carnicerías especializadas y tiendas orgánicas de Quepos para dejar tu villa lista antes de tu llegada.',
+    'srv.gr.p2': 'Desde cervezas Imperial bien frías, Sauvignon Blanc y jugos tropicales locales hasta snacks orgánicos, café en grano, chips artesanales, salsa, guacamole y favoritos para niños, tu cocina estará surtida y ordenada.',
+    'srv.gr.f1t': 'Lista de Compras Personalizada',
+    'srv.gr.f1d': 'Indícanos tus marcas favoritas, leches vegetales, snacks, vinos, cervezas y básicos de despensa.',
+    'srv.gr.f2t': 'Frescura Seleccionada de Feria del Agricultor',
+    'srv.gr.f2d': 'Frutas tropicales en su punto, aguacates frescos, panes artesanales y café local recién tostado.',
+    'srv.gr.f3t': 'Coordinación Previa a tu Llegada',
+    'srv.gr.f3d': 'Coordinamos directamente con el administrador de tu villa para surtir tu refrigerador antes de tu check-in.',
+    'srv.gr.cta': 'RESERVAR ABASTECIMIENTO'
+  };
+
+  function applyLanguage(lang) {
+    const validLang = lang === 'es' ? 'es' : 'en';
+    localStorage.setItem('chef_marcos_lang', validLang);
+    document.documentElement.lang = validLang;
+
+    // Update page title if body has data-page-title-key
+    const titleKey = document.body.dataset.pageTitleKey;
+    if (titleKey) {
+      if (!document.body.dataset.titleEn) {
+        document.body.dataset.titleEn = document.title;
+      }
+      document.title = (validLang === 'es' && ES_TRANSLATIONS[titleKey])
+        ? ES_TRANSLATIONS[titleKey]
+        : document.body.dataset.titleEn;
+    }
+
+    // Plain text elements
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (el.dataset.i18nEn === undefined) {
+        el.dataset.i18nEn = el.textContent;
+      }
+      if (validLang === 'es' && ES_TRANSLATIONS[key]) {
+        el.textContent = ES_TRANSLATIONS[key];
+      } else {
+        el.textContent = el.dataset.i18nEn;
+      }
+    });
+
+    // Rich HTML elements (with <em>, <strong>, etc.)
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.dataset.i18nHtml;
+      if (el.dataset.i18nHtmlEn === undefined) {
+        el.dataset.i18nHtmlEn = el.innerHTML;
+      }
+      if (validLang === 'es' && ES_TRANSLATIONS[key]) {
+        el.innerHTML = ES_TRANSLATIONS[key];
+      } else {
+        el.innerHTML = el.dataset.i18nHtmlEn;
+      }
+    });
+
+    // Placeholders
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.dataset.i18nPlaceholder;
+      if (el.dataset.i18nPlaceholderEn === undefined) {
+        el.dataset.i18nPlaceholderEn = el.getAttribute('placeholder') || '';
+      }
+      if (validLang === 'es' && ES_TRANSLATIONS[key]) {
+        el.setAttribute('placeholder', ES_TRANSLATIONS[key]);
+      } else {
+        el.setAttribute('placeholder', el.dataset.i18nPlaceholderEn);
+      }
+    });
+
+    // Update switcher buttons
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      const isActive = btn.dataset.lang === validLang;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+  }
+
+  // Bind switcher buttons
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyLanguage(btn.dataset.lang);
+    });
+  });
+
+  // Apply saved language on load
+  const savedLang = localStorage.getItem('chef_marcos_lang') || 'en';
+  if (savedLang === 'es') {
+    applyLanguage('es');
   }
 });
 
