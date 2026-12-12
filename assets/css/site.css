@@ -427,6 +427,33 @@ h1, h2, h3, h4, h5, h6 {
   object-position: center center;
 }
 
+/* Photo slides: full uncropped photo over a blurred copy of itself */
+.photo-slide {
+  overflow: hidden;
+  background: #05080c;
+}
+
+.photo-slide .slide-bg {
+  position: absolute;
+  inset: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  object-fit: cover;
+  filter: blur(28px) brightness(0.55);
+  transform: scale(1.05);
+}
+
+.photo-slide .slide-photo {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
 .hero-overlay {
   position: absolute;
   top: 0;
