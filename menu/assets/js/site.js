@@ -158,6 +158,72 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 5b. Auto-sliding TripAdvisor Reviews Carousel
+  const reviewsCarousel = document.getElementById('reviewsCarousel');
+  if (reviewsCarousel) {
+    const track = reviewsCarousel.querySelector('.reviews-track');
+    const cards = reviewsCarousel.querySelectorAll('.review-card');
+    const prevBtn = reviewsCarousel.querySelector('.reviews-prev');
+    const nextBtn = reviewsCarousel.querySelector('.reviews-next');
+    let reviewIdx = 0;
+    let reviewTimer = null;
+
+    function getVisibleCount() {
+      if (window.innerWidth <= 640) return 1;
+      if (window.innerWidth <= 1024) return 2;
+      return 3;
+    }
+
+    function updateReviewsPosition() {
+      if (!track || cards.length === 0) return;
+      const visible = getVisibleCount();
+      const maxIdx = Math.max(0, cards.length - visible);
+      if (reviewIdx > maxIdx) reviewIdx = 0;
+      if (reviewIdx < 0) reviewIdx = maxIdx;
+      const gap = parseFloat(getComputedStyle(track).gap) || 0;
+      const step = cards[0].getBoundingClientRect().width + gap;
+      track.style.transform = `translateX(-${reviewIdx * step}px)`;
+    }
+
+    function nextReview() {
+      const visible = getVisibleCount();
+      const maxIdx = Math.max(0, cards.length - visible);
+      reviewIdx = reviewIdx >= maxIdx ? 0 : reviewIdx + 1;
+      updateReviewsPosition();
+    }
+
+    function prevReview() {
+      const visible = getVisibleCount();
+      const maxIdx = Math.max(0, cards.length - visible);
+      reviewIdx = reviewIdx <= 0 ? maxIdx : reviewIdx - 1;
+      updateReviewsPosition();
+    }
+
+    function startReviewsAuto() {
+      stopReviewsAuto();
+      reviewTimer = setInterval(nextReview, 4500);
+    }
+
+    function stopReviewsAuto() {
+      if (reviewTimer) {
+        clearInterval(reviewTimer);
+        reviewTimer = null;
+      }
+    }
+
+    if (nextBtn) nextBtn.addEventListener('click', () => { nextReview(); startReviewsAuto(); });
+    if (prevBtn) prevBtn.addEventListener('click', () => { prevReview(); startReviewsAuto(); });
+
+    reviewsCarousel.addEventListener('mouseenter', stopReviewsAuto);
+    reviewsCarousel.addEventListener('mouseleave', startReviewsAuto);
+    reviewsCarousel.addEventListener('touchstart', stopReviewsAuto, { passive: true });
+    reviewsCarousel.addEventListener('touchend', startReviewsAuto, { passive: true });
+    window.addEventListener('resize', updateReviewsPosition);
+
+    updateReviewsPosition();
+    startReviewsAuto();
+  }
+
   // 6. Reservation Form to WhatsApp serializer
   const reserveForm = document.getElementById('reservationForm');
   if (reserveForm) {
@@ -328,6 +394,27 @@ document.addEventListener('DOMContentLoaded', () => {
     'about.signature': 'Pura Vida y Bendiciones,<strong>Marcos Mena Viales</strong>Chef Privado · Quepos – Manuel Antonio, Costa Rica',
     'about.btnReserve': 'RESERVAR CON CHEF MARCOS',
     'about.btnFb': 'SEGUIR EN FACEBOOK',
+
+    // Home — Client Reviews (TripAdvisor)
+    'reviews.excellent': 'Excelente',
+    'reviews.basedOn': 'Reseñas verificadas de clientes',
+    'reviews.verifiedGuest': 'Manuel Antonio · TripAdvisor',
+    'reviews.readMore': 'Leer más',
+    'reviews.r1.title': '¡Experiencia gastronómica increíble!',
+    'reviews.r1.body': 'Marcos hizo que nuestra estadía en Costa Rica fuera increíble. Desayunos y cenas deliciosos cada día: su pasta, pollo, carne y langosta estuvieron buenísimos. El tres leches y los bananos flameados fueron nuestros favoritos.',
+    'reviews.r2.title': '¡El mejor complemento de nuestro viaje!',
+    'reviews.r2.body': 'Contratamos al Chef Marcos para dos comidas al día para nuestro grupo de 10 (4 adultos y 6 niños). ¡Fue la MEJOR parte del viaje! Despertar con el olor a café y comida recién hecha fue increíble y adaptó cada dieta.',
+    'reviews.r3.title': '¡Excelente servicio y comida!',
+    'reviews.r3.body': 'La experiencia de mi familia con el Chef Marcos fue fenomenal. Su servicio fue amable y atento, y la comida llena de sabor con un toque tradicional auténtico de Costa Rica. ¡Estamos deseando volver a contratarlo!',
+    'reviews.r4.author': 'Grupo en Villa (26 personas)',
+    'reviews.r4.title': '¡Excelente cocina local recién hecha!',
+    'reviews.r4.body': '¡El Chef Marcos es el mejor! Comida deliciosa preparada fresca cada día para nuestro grupo de 26 personas. Sus tostadas francesas son inolvidables, carnes en su punto, salsas increíbles y postres espectaculares.',
+    'reviews.r5.author': 'Grupo de Amigos · California',
+    'reviews.r5.title': '¡El Chef Marcos es un chef asombroso!',
+    'reviews.r5.body': 'El Chef Marcos y su hermana nos prepararon desayuno y cena durante seis días seguidos. Todo fresco y cocinado a la perfección. Siempre puntuales y dejaban la cocina impecable. ¡Totalmente recomendado!',
+    'reviews.r6.author': 'Familia Recurrente',
+    'reviews.r6.title': '¡Nuestro Chef en cada visita a Costa Rica!',
+    'reviews.r6.body': 'Visitamos Costa Rica cada dos años y siempre el Chef Marcos es nuestro chef privado en Manuel Antonio. Mariscos frescos de Marina Pez Vela, calidez excepcional y cenas inolvidables en cada estadía.',
 
     // Home — FAQ
     'faq.subtitle': 'Consultas Frecuentes',
