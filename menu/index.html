@@ -46,7 +46,6 @@
           <li><a href="gallery.html" data-i18n="nav.gallery">Gallery</a></li>
           <li><a href="#about" data-i18n="nav.aboutChef">About Chef</a></li>
           <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
-          <li><a href="https://wa.me/50660811676" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
         <div class="lang-switcher" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true" title="English">
@@ -193,11 +192,6 @@
 
     <!-- Dark Gradient Overlay for Contrast -->
     <div class="hero-overlay"></div>
-
-    <!-- Hero Content Overlay -->
-    <div class="hero-content">
-      <h1 class="hero-title" data-i18n="hero.title">Exclusive Private Chef Services</h1>
-    </div>
 
     <!-- Navigation Arrows -->
     <button class="slider-nav-btn slider-prev" aria-label="Previous Slide">‹</button>
@@ -351,149 +345,128 @@
       <div class="section-title-wrap">
         <span class="subtitle" data-i18n="services.subtitle">Dining Experience</span>
         <h2 data-i18n="services.title">OUR SERVICES</h2>
-        <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem;" data-i18n="services.lead">
-          Discover our bespoke culinary experiences tailored to your rental villa or private venue. Hover or tap each card to learn more.
-        </p>
       </div>
 
       <div class="services-grid">
         
         <!-- Card 1: Breakfast & Lunch -->
-        <div class="service-card-wrapper">
-          <div class="service-card">
-            <!-- Front -->
-            <div class="service-card-front">
-              <img src="assets/images/real_villa_breakfast.jpg" alt="Breakfast & Lunch Villa Table">
-              <div class="card-front-overlay">
+        <div class="service-card-col">
+          <div class="service-card-wrapper">
+            <div class="service-card">
+              <div class="service-card-front">
+                <img src="assets/images/real_villa_breakfast.jpg" alt="Breakfast & Lunch Villa Table">
+              </div>
+              <div class="service-card-back">
                 <h3 data-i18n="card.breakfast.title">Breakfast & Lunch</h3>
-                <span class="card-hint" data-i18n="card.hint">Tap / Hover for details →</span>
+                <span class="card-subtitle" data-i18n="card.breakfast.subtitle">Morning & Midday Indulgence</span>
+                <p data-i18n="card.breakfast.desc">
+                  From rich high-mountain coffee, fresh tropical fruits, and Gallo Pinto to poolside ceviche and artisan salads.
+                </p>
+                <a href="services/breakfast-lunch.html" class="btn btn-card-more" data-i18n="card.more">MORE +</a>
               </div>
             </div>
-            <!-- Back -->
-            <div class="service-card-back">
-              <h3 data-i18n="card.breakfast.title">Breakfast & Lunch</h3>
-              <span class="card-subtitle" data-i18n="card.breakfast.subtitle">Morning & Midday Indulgence</span>
-              <p data-i18n="card.breakfast.desc">
-                From rich high-mountain coffee, fresh tropical fruits, and Gallo Pinto to poolside ceviche and artisan salads.
-              </p>
-              <a href="services/breakfast-lunch.html" class="btn btn-card-more" data-i18n="card.more">MORE +</a>
-            </div>
           </div>
+          <span class="service-card-label" data-i18n="card.breakfast.title">Breakfast & Lunch</span>
         </div>
 
         <!-- Card 2: Fine Dining & Dinner -->
-        <div class="service-card-wrapper">
-          <div class="service-card">
-            <!-- Front -->
-            <div class="service-card-front">
-              <img src="assets/images/real_glazed_beef_dinner.jpg" alt="Fine Dining Glazed Tenderloin Dinner">
-              <div class="card-front-overlay">
-                <h3 data-i18n="card.dinner.title">Fine Dining / Dinner</h3>
-                <span class="card-hint" data-i18n="card.hint">Tap / Hover for details →</span>
+        <div class="service-card-col">
+          <div class="service-card-wrapper">
+            <div class="service-card">
+              <div class="service-card-front">
+                <img src="assets/images/real_glazed_beef_dinner.jpg" alt="Fine Dining Glazed Tenderloin Dinner">
+              </div>
+              <div class="service-card-back">
+                <h3 data-i18n="card.dinner.backTitle">Dinner & Sunset Dining</h3>
+                <span class="card-subtitle" data-i18n="card.dinner.subtitle">Multi-Course Elegance</span>
+                <p data-i18n="card.dinner.desc">
+                  Fresh Marina Pez Vela catch, grilled lobster tails, prime Angus cuts, handmade pasta, and live dessert flambé.
+                </p>
+                <a href="services/dinner.html" class="btn btn-card-more" data-i18n="card.more">MORE +</a>
               </div>
             </div>
-            <!-- Back -->
-            <div class="service-card-back">
-              <h3 data-i18n="card.dinner.backTitle">Dinner & Sunset Dining</h3>
-              <span class="card-subtitle" data-i18n="card.dinner.subtitle">Multi-Course Elegance</span>
-              <p data-i18n="card.dinner.desc">
-                Fresh Marina Pez Vela catch, grilled lobster tails, prime Angus cuts, handmade pasta, and live dessert flambé.
-              </p>
-              <a href="services/dinner.html" class="btn btn-card-more" data-i18n="card.more">MORE +</a>
-            </div>
           </div>
+          <span class="service-card-label" data-i18n="card.dinner.title">Fine Dining / Dinner</span>
         </div>
 
         <!-- Card 3: Full Day Chef Service -->
-        <div class="service-card-wrapper">
-          <div class="service-card">
-            <!-- Front -->
-            <div class="service-card-front">
-              <img src="assets/images/hero/hero_dish_03.jpg" alt="Full Day Private Chef Service in Manuel Antonio">
-              <div class="card-front-overlay">
+        <div class="service-card-col">
+          <div class="service-card-wrapper">
+            <div class="service-card">
+              <div class="service-card-front">
+                <img src="assets/images/hero/hero_dish_03.jpg" alt="Full Day Private Chef Service in Manuel Antonio">
+              </div>
+              <div class="service-card-back">
                 <h3 data-i18n="card.fullday.title">Full Day Chef Service</h3>
-                <span class="card-hint" data-i18n="card.hint">Tap / Hover for details →</span>
+                <span class="card-subtitle" data-i18n="card.fullday.subtitle">Breakfast, Lunch & Dinner</span>
+                <p data-i18n="card.fullday.desc">
+                  Complete all-day culinary pampering in your villa — morning coffee & breakfast, poolside lunch, and sunset fine dining.
+                </p>
+                <a href="services/full-day.html" class="btn btn-card-more" data-i18n="card.more">MORE +</a>
               </div>
             </div>
-            <!-- Back -->
-            <div class="service-card-back">
-              <h3 data-i18n="card.fullday.title">Full Day Chef Service</h3>
-              <span class="card-subtitle" data-i18n="card.fullday.subtitle">Breakfast, Lunch & Dinner</span>
-              <p data-i18n="card.fullday.desc">
-                Complete all-day culinary pampering in your villa — morning coffee & breakfast, poolside lunch, and sunset fine dining.
-              </p>
-              <a href="services/full-day.html" class="btn btn-card-more" data-i18n="card.more">MORE +</a>
-            </div>
           </div>
+          <span class="service-card-label" data-i18n="card.fullday.title">Full Day Chef Service</span>
         </div>
 
         <!-- Card 4: Events & Celebrations -->
-        <div class="service-card-wrapper">
-          <div class="service-card">
-            <!-- Front -->
-            <div class="service-card-front">
-              <img src="assets/images/real_celebration_buffet.jpg" alt="Events and Celebrations Villa Banquet">
-              <div class="card-front-overlay">
+        <div class="service-card-col">
+          <div class="service-card-wrapper">
+            <div class="service-card">
+              <div class="service-card-front">
+                <img src="assets/images/real_celebration_buffet.jpg" alt="Events and Celebrations Villa Banquet">
+              </div>
+              <div class="service-card-back">
                 <h3 data-i18n="card.events.title">Events & Celebrations</h3>
-                <span class="card-hint" data-i18n="card.hint">Tap / Hover for details →</span>
+                <span class="card-subtitle" data-i18n="card.events.subtitle">Parties, Birthdays & Weddings</span>
+                <p data-i18n="card.events.desc">
+                  Gourmet taco bars, sushi rolling stations, wood-fired pizza ovens, and poolside celebration banquets.
+                </p>
+                <a href="services/events.html" class="btn btn-card-more" data-i18n="card.more">MORE +</a>
               </div>
             </div>
-            <!-- Back -->
-            <div class="service-card-back">
-              <h3 data-i18n="card.events.title">Events & Celebrations</h3>
-              <span class="card-subtitle" data-i18n="card.events.subtitle">Parties, Birthdays & Weddings</span>
-              <p data-i18n="card.events.desc">
-                Gourmet taco bars, sushi rolling stations, wood-fired pizza ovens, and poolside celebration banquets.
-              </p>
-              <a href="services/events.html" class="btn btn-card-more" data-i18n="card.more">MORE +</a>
-            </div>
           </div>
+          <span class="service-card-label" data-i18n="card.events.title">Events & Celebrations</span>
         </div>
 
-        <!-- Card 4: Bartender & Mixology -->
-        <div class="service-card-wrapper">
-          <div class="service-card">
-            <!-- Front -->
-            <div class="service-card-front">
-              <img src="assets/images/real_sunset_cocktail_ceviche.jpg" alt="Sunset Bartender and Mixology">
-              <div class="card-front-overlay">
+        <!-- Card 5: Bartender & Mixology -->
+        <div class="service-card-col">
+          <div class="service-card-wrapper">
+            <div class="service-card">
+              <div class="service-card-front">
+                <img src="assets/images/real_sunset_cocktail_ceviche.jpg" alt="Sunset Bartender and Mixology">
+              </div>
+              <div class="service-card-back">
                 <h3 data-i18n="card.bartender.title">Bartender & Mixology</h3>
-                <span class="card-hint" data-i18n="card.hint">Tap / Hover for details →</span>
+                <span class="card-subtitle" data-i18n="card.bartender.subtitle">Cocktail Bar Culture</span>
+                <p data-i18n="card.bartender.desc">
+                  Passion fruit mojitos, smoky chili margaritas, chilled sangrias, craft mocktails, and personalized wine pairings.
+                </p>
+                <a href="services/bartender.html" class="btn btn-card-more" data-i18n="card.more">MORE +</a>
               </div>
             </div>
-            <!-- Back -->
-            <div class="service-card-back">
-              <h3 data-i18n="card.bartender.title">Bartender & Mixology</h3>
-              <span class="card-subtitle" data-i18n="card.bartender.subtitle">Cocktail Bar Culture</span>
-              <p data-i18n="card.bartender.desc">
-                Passion fruit mojitos, smoky chili margaritas, chilled sangrias, craft mocktails, and personalized wine pairings.
-              </p>
-              <a href="services/bartender.html" class="btn btn-card-more" data-i18n="card.more">MORE +</a>
-            </div>
           </div>
+          <span class="service-card-label" data-i18n="card.bartender.title">Bartender & Mixology</span>
         </div>
 
-        <!-- Card 5: Grocery Shopping & Stocking -->
-        <div class="service-card-wrapper">
-          <div class="service-card">
-            <!-- Front -->
-            <div class="service-card-front">
-              <img src="assets/images/real_tropical_fruit_pineapple.jpg" alt="Tropical Fruit and Provisioning Grocery Shopping">
-              <div class="card-front-overlay">
+        <!-- Card 6: Grocery Shopping & Stocking -->
+        <div class="service-card-col">
+          <div class="service-card-wrapper">
+            <div class="service-card">
+              <div class="service-card-front">
+                <img src="assets/images/real_tropical_fruit_pineapple.jpg" alt="Tropical Fruit and Provisioning Grocery Shopping">
+              </div>
+              <div class="service-card-back">
                 <h3 data-i18n="card.grocery.title">Grocery Pre-Stocking</h3>
-                <span class="card-hint" data-i18n="card.hint">Tap / Hover for details →</span>
+                <span class="card-subtitle" data-i18n="card.grocery.subtitle">Stress-Free Arrival</span>
+                <p data-i18n="card.grocery.desc">
+                  Arrive to a fully stocked villa refrigerator with local tropical fruits, artisan cheeses, cold beers, wine, and snacks.
+                </p>
+                <a href="services/grocery-shopping.html" class="btn btn-card-more" data-i18n="card.more">MORE +</a>
               </div>
             </div>
-            <!-- Back -->
-            <div class="service-card-back">
-              <h3 data-i18n="card.grocery.title">Grocery Pre-Stocking</h3>
-              <span class="card-subtitle" data-i18n="card.grocery.subtitle">Stress-Free Arrival</span>
-              <p data-i18n="card.grocery.desc">
-                Arrive to a fully stocked villa refrigerator with local tropical fruits, artisan cheeses, cold beers, wine, and snacks.
-              </p>
-              <a href="services/grocery-shopping.html" class="btn btn-card-more" data-i18n="card.more">MORE +</a>
-            </div>
           </div>
+          <span class="service-card-label" data-i18n="card.grocery.title">Grocery Pre-Stocking</span>
         </div>
 
       </div>
@@ -855,7 +828,26 @@
       </div>
 
       <div class="reviews-cta-wrap">
-        <a href="gallery.html" class="btn btn-gold" data-i18n="reviews.galleryCta">EXPLORE PHOTO GALLERY (DISHES & HAPPY GUESTS)</a>
+        <a href="gallery.html#guests" class="gallery-teaser-strip">
+          <div class="gallery-teaser-header">
+            <span class="gallery-teaser-title" data-i18n="gallery.teaserTitle">Moments With Our Cherished Guests & Dishes</span>
+            <span class="gallery-teaser-link-text" data-i18n="gallery.teaserAction">View Full Gallery →</span>
+          </div>
+          <div class="gallery-teaser-row">
+            <div class="gallery-teaser-thumb"><img src="assets/images/hero/hero_05.jpg" alt="Chef Marcos with villa guests" loading="lazy"></div>
+            <div class="gallery-teaser-thumb"><img src="assets/images/hero/hero_06.jpg" alt="Chef Marcos wedding celebration" loading="lazy"></div>
+            <div class="gallery-teaser-thumb"><img src="assets/images/hero/hero_04.jpg" alt="Chef Marcos with guests" loading="lazy"></div>
+            <div class="gallery-teaser-thumb"><img src="assets/images/hero/hero_dish_01.jpg" alt="Gourmet dish by Chef Marcos" loading="lazy"></div>
+            <div class="gallery-teaser-thumb"><img src="assets/images/real_chef_happy_guests.jpg" alt="Happy family in Manuel Antonio villa" loading="lazy"></div>
+            <div class="gallery-teaser-thumb">
+              <img src="assets/images/hero/hero_dish_03.jpg" alt="See full photo gallery" loading="lazy">
+              <div class="gallery-teaser-more-overlay">
+                <span class="gallery-teaser-more-plus">+</span>
+                <span data-i18n="gallery.teaserMore">See All Photos</span>
+              </div>
+            </div>
+          </div>
+        </a>
       </div>
     </div>
   </section>

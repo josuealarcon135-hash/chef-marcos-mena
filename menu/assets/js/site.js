@@ -330,7 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'title.events': 'Eventos y Celebraciones en Villa — Chef Marcos Mena | Manuel Antonio',
     'title.bartender': 'Bartender y Mixología en Villa — Chef Marcos Mena | Manuel Antonio',
     'title.grocery': 'Compras y Abastecimiento de Villa — Chef Marcos Mena | Manuel Antonio',
-    'title.gallery': 'Fototeca: Platillos y Clientes Felices — Chef Marcos Mena',
+    'title.gallery': 'Fototeca: Platillos y Nuestros Queridos Clientes — Chef Marcos Mena',
 
     // Home — Hero & Welcome
     'hero.title': 'Servicios Exclusivos de Chef Privado',
@@ -421,12 +421,15 @@ document.addEventListener('DOMContentLoaded', () => {
     'reviews.r9.title': '¡¡Chef increíble!!',
     'reviews.r9.body': 'Marcos fue nuestro chef durante nuestra estadía en Villa Belleza Verde en Tulemar. Unas vacaciones increíbles y Marcos fue lo mejor del viaje. ¡Desayunos deliciosos cada mañana y dos cenas espectaculares!',
 
-    // Gallery Page
+    // Gallery Page & Home Teaser
     'gallery.subtitle': 'Fototeca Oficial',
-    'gallery.title': 'PLATILLOS Y CLIENTES FELICES',
+    'gallery.title': 'PLATILLOS Y NUESTROS QUERIDOS CLIENTES',
     'gallery.lead': 'Explora nuestras creaciones culinarias reales en Manuel Antonio y Quepos, y descubre los momentos compartidos con familias y huéspedes de todo el mundo.',
-    'gallery.tabDishes': 'Obras Culinarias (Platillos)',
-    'gallery.tabGuests': 'Clientes Felices',
+    'gallery.tabDishes': 'Obras Culinarias',
+    'gallery.tabGuests': 'Nuestros Queridos Clientes',
+    'gallery.teaserTitle': 'Momentos con Nuestros Queridos Clientes y Platillos',
+    'gallery.teaserAction': 'Ver Galería Completa →',
+    'gallery.teaserMore': 'Ver Todas',
 
     // Home — FAQ
     'faq.subtitle': 'Consultas Frecuentes',

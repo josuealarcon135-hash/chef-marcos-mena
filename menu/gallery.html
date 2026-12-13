@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Photo Gallery: Dishes & Happy Guests — Chef Marcos Mena</title>
+  <title>Photo Gallery: Dishes & Our Cherished Guests — Chef Marcos Mena</title>
   <meta name="description" content="Explore authentic culinary creations and over 90 happy guest memories with Private Chef Marcos Mena in Manuel Antonio & Quepos, Costa Rica.">
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="icon" type="image/svg+xml" href="assets/images/logo_cloche.svg">
@@ -31,7 +31,6 @@
           <li><a href="gallery.html" data-i18n="nav.gallery">Gallery</a></li>
           <li><a href="index.html#about" data-i18n="nav.aboutChef">About Chef</a></li>
           <li><a href="index.html#faq" data-i18n="nav.faq">FAQ</a></li>
-          <li><a href="https://wa.me/50660811676" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
         <div class="lang-switcher" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true" title="English">
@@ -69,7 +68,7 @@
   <section class="gallery-hero">
     <div class="container">
       <span class="subtitle" data-i18n="gallery.subtitle">Official Photo Library</span>
-      <h1 data-i18n="gallery.title">DISHES & HAPPY GUESTS</h1>
+      <h1 data-i18n="gallery.title">DISHES & OUR CHERISHED GUESTS</h1>
       <p data-i18n="gallery.lead">Explore our authentic culinary creations in Manuel Antonio and Quepos, and browse moments shared with families and guests from around the world.</p>
     </div>
   </section>
@@ -78,10 +77,10 @@
   <div class="gallery-tabs-bar">
     <div class="gallery-tabs-inner">
       <button type="button" class="gallery-tab-btn active" data-tab="dishes">
-        <span data-i18n="gallery.tabDishes">Culinary Creations</span> (46)
+        <span data-i18n="gallery.tabDishes">Culinary Creations</span>
       </button>
       <button type="button" class="gallery-tab-btn" data-tab="guests">
-        <span data-i18n="gallery.tabGuests">Happy Guests</span> (92)
+        <span data-i18n="gallery.tabGuests">Our Cherished Guests</span>
       </button>
     </div>
   </div>
@@ -338,14 +337,17 @@
         dishes: document.getElementById('panel-dishes'),
         guests: document.getElementById('panel-guests')
       };
+      function activateTab(tab, shouldScroll) {
+        tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        Object.entries(panels).forEach(([k, p]) => p.classList.toggle('active', k === tab));
+        if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
       tabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const tab = btn.dataset.tab;
-          tabBtns.forEach(b => b.classList.toggle('active', b === btn));
-          Object.entries(panels).forEach(([k, p]) => p.classList.toggle('active', k === tab));
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab, true));
       });
+      if (window.location.hash === '#guests') {
+        activateTab('guests', false);
+      }
 
       const lightbox = document.getElementById('galleryLightbox');
       const lbImg = document.getElementById('lightboxImg');
