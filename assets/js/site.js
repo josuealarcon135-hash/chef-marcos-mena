@@ -360,28 +360,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
     'card.breakfast.title': 'Desayuno y Almuerzo',
     'card.breakfast.subtitle': 'Mañanas y Mediodías de Lujo',
-    'card.breakfast.desc': 'Desde café de altura, frutas tropicales frescas y Gallo Pinto hasta ceviche junto a la piscina y ensaladas artesanales.',
+    'card.breakfast.desc': 'Café de altura, frutas tropicales, Gallo Pinto y ceviche junto a la piscina.',
 
     'card.dinner.title': 'Alta Cocina / Cenas',
     'card.dinner.backTitle': 'Cenas al Atardecer',
     'card.dinner.subtitle': 'Elegancia en Varios Tiempos',
-    'card.dinner.desc': 'Pesca fresca de Marina Pez Vela, colas de langosta a la parrilla, cortes Angus prime, pasta artesanal y postres flameados en vivo.',
+    'card.dinner.desc': 'Pesca fresca del día, langosta a la parrilla, cortes prime y flambé en vivo.',
 
     'card.fullday.title': 'Servicio Día Completo',
     'card.fullday.subtitle': 'Desayuno, Almuerzo y Cena',
-    'card.fullday.desc': 'Atención culinaria completa todo el día en tu villa: café y desayuno, almuerzo junto a la piscina y cena gourmet al atardecer.',
+    'card.fullday.desc': 'Las tres comidas del día en tu villa, desde el amanecer hasta el atardecer.',
 
     'card.events.title': 'Eventos y Celebraciones',
     'card.events.subtitle': 'Fiestas, Cumpleaños y Bodas',
-    'card.events.desc': 'Barras gourmet de tacos, estaciones de sushi en vivo, pizzas artesanales al horno y banquetes junto a la piscina.',
+    'card.events.desc': 'Fiestas de tacos, barras de sushi, pizzas al horno y banquetes en villa.',
 
     'card.bartender.title': 'Bartender y Mixología',
     'card.bartender.subtitle': 'Cultura de Coctelería',
-    'card.bartender.desc': 'Mojitos de maracuyá, margaritas ahumadas con chile, sangrías frescas, cócteles sin alcohol y maridajes de vinos.',
+    'card.bartender.desc': 'Cócteles tropicales artesanales, mocktails frescos y maridaje de vinos.',
 
     'card.grocery.title': 'Compras y Abastecimiento',
     'card.grocery.subtitle': 'Llegada Sin Estrés',
-    'card.grocery.desc': 'Llega a una villa con el refrigerador completamente surtido de frutas tropicales, quesos artesanales, cervezas frías, vinos y bocadillos.',
+    'card.grocery.desc': 'Llega a tu villa con frutas locales, bebidas frías y bocadillos listos.',
 
     // Home — Menu Showcase
     'menu.text': 'Explora nuestro variado menú, que ofrece una experiencia gastronómica de clase mundial para cada ocasión.',

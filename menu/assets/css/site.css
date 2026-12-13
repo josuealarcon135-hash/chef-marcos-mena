@@ -803,13 +803,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .service-card-label {
-  margin-top: 0.85rem;
+  margin-top: 0.9rem;
   font-family: var(--font-gotham);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 1.8px;
   text-transform: uppercase;
-  color: #6b6b6b;
+  color: #5a5a5a;
   text-align: center;
   transition: color 0.25s ease;
 }
@@ -2161,15 +2161,34 @@ textarea.form-control {
   color: var(--primary-gold);
 }
 
-.gallery-teaser-row {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 0.75rem;
+.gallery-teaser-viewport {
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+
+.gallery-teaser-track {
+  display: flex;
+  gap: 0.85rem;
+  width: max-content;
+  animation: teaserSlide 34s linear infinite;
+}
+
+.gallery-teaser-strip:hover .gallery-teaser-track {
+  animation-play-state: paused;
+}
+
+@keyframes teaserSlide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .gallery-teaser-thumb {
   position: relative;
-  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  width: 155px;
+  height: 155px;
   border-radius: 4px;
   overflow: hidden;
   border: 1.5px solid rgba(196, 177, 121, 0.65);
@@ -2184,48 +2203,14 @@ textarea.form-control {
   transition: transform 0.45s ease;
 }
 
-.gallery-teaser-strip:hover .gallery-teaser-thumb img {
+.gallery-teaser-thumb:hover img {
   transform: scale(1.06);
 }
 
-.gallery-teaser-more-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(45, 41, 42, 0.72);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 0.5rem;
-  color: #ffffff;
-  font-family: var(--font-gotham);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  transition: background 0.25s ease;
-}
-
-.gallery-teaser-strip:hover .gallery-teaser-more-overlay {
-  background: rgba(196, 177, 121, 0.88);
-}
-
-.gallery-teaser-more-plus {
-  font-size: 1.45rem;
-  line-height: 1;
-  margin-bottom: 0.25rem;
-  color: var(--primary-gold);
-}
-
-.gallery-teaser-strip:hover .gallery-teaser-more-plus {
-  color: #ffffff;
-}
-
 @media (max-width: 768px) {
-  .gallery-teaser-row {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.55rem;
+  .gallery-teaser-thumb {
+    width: 120px;
+    height: 120px;
   }
 }
 
