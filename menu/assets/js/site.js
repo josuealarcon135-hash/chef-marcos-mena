@@ -397,7 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Home — Client Reviews (TripAdvisor)
     'reviews.excellent': 'Excelente',
-    'reviews.basedOn': 'Reseñas verificadas de clientes',
+    'reviews.basedOn': 'Basado en <strong>100 reseñas</strong>',
     'reviews.verifiedGuest': 'Manuel Antonio · TripAdvisor',
     'reviews.readMore': 'Leer más',
     'reviews.r1.title': '¡Experiencia gastronómica increíble!',
