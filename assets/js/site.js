@@ -246,6 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'footer.servicesTitle': 'Servicios',
     'footer.breakfastLunch': 'Desayuno y Almuerzo',
     'footer.sunsetDinner': 'Cena al Atardecer',
+    'footer.fullDay': 'Servicio de Día Completo',
     'footer.events': 'Eventos y Celebraciones',
     'footer.bartender': 'Bartender y Mixología',
     'footer.grocery': 'Abastecimiento de Villa',
@@ -258,6 +259,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'title.reserve': 'Reserva tu Experiencia Privada — Chef Marcos Mena',
     'title.breakfast': 'Desayuno y Almuerzo en Villa — Chef Marcos Mena | Manuel Antonio',
     'title.dinner': 'Cena Gourmet al Atardecer — Chef Marcos Mena | Manuel Antonio',
+    'title.fullday': 'Servicio de Chef Día Completo — Chef Marcos Mena | Manuel Antonio',
     'title.events': 'Eventos y Celebraciones en Villa — Chef Marcos Mena | Manuel Antonio',
     'title.bartender': 'Bartender y Mixología en Villa — Chef Marcos Mena | Manuel Antonio',
     'title.grocery': 'Compras y Abastecimiento de Villa — Chef Marcos Mena | Manuel Antonio',
@@ -297,6 +299,10 @@ document.addEventListener('DOMContentLoaded', () => {
     'card.dinner.subtitle': 'Elegancia en Varios Tiempos',
     'card.dinner.desc': 'Pesca fresca de Marina Pez Vela, colas de langosta a la parrilla, cortes Angus prime, pasta artesanal y postres flameados en vivo.',
 
+    'card.fullday.title': 'Servicio Día Completo',
+    'card.fullday.subtitle': 'Desayuno, Almuerzo y Cena',
+    'card.fullday.desc': 'Atención culinaria completa todo el día en tu villa: café y desayuno, almuerzo junto a la piscina y cena gourmet al atardecer.',
+
     'card.events.title': 'Eventos y Celebraciones',
     'card.events.subtitle': 'Fiestas, Cumpleaños y Bodas',
     'card.events.desc': 'Barras gourmet de tacos, estaciones de sushi en vivo, pizzas artesanales al horno y banquetes junto a la piscina.',
@@ -316,9 +322,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Home — About Chef
     'about.expText': 'Años como Chef Ejecutivo',
     'about.subtitle': 'El Chef Privado',
-    'about.lead': 'Con raíces en la belleza costera de Quepos, fusionando el alma auténtica costarricense con técnica gastronómica de clase mundial.',
-    'about.p1': 'Nacido y criado junto a las mareas del Pacífico Central, el Chef Marcos Mena cultivó desde joven un profundo respeto por los mariscos de pesca responsable y la agricultura tropical. Durante más de 15 años ha liderado cocinas de alto nivel y cocinado en las villas y yates más prestigiosos de Manuel Antonio.',
-    'about.p2': 'Su filosofía es sencilla: seleccionar únicamente la pesca más fresca que llega cada día a Marina Pez Vela, combinarla con hierbas y productos orgánicos de agricultores locales, y servir cada plato con calidez, fuego en vivo y atención impecable al detalle.',
+    'about.lead': 'Comencé a trabajar en Alimentos y Bebidas a los catorce años. Mi madre obtuvo un permiso especial para mí por ser menor de edad, y empecé en un hotel reconocido como lavaplatos y encargado de limpieza, pasando por todas las áreas de la cocina.',
+    'about.p1': 'Mi carrera en esta área no ha sido fácil, pero poco a poco fui aprendiendo el arte culinario. Afortunadamente tuve un gran maestro: el Chef francés Sr. Guy Bohec, de quien aprendí las técnicas y la belleza de esta profesión mientras trabajé junto a él durante 10 años continuos en un prestigioso hotel de Manuel Antonio. Tras esa gran experiencia, tomé la decisión de dedicarme a ser Chef Privado.',
+    'about.p2': 'Durante todo este tiempo he mejorado constantemente y aprendido cosas nuevas, logrando excelentes recomendaciones y experiencias con todo tipo de clientes que me han dado la oportunidad de compartir mi conocimiento. Mi mayor alegría y satisfacción es hacer felices a mis huéspedes con todo lo que preparo: amo lo que hago y cocinar es mi pasión. En esta página puedes ver parte de mi trabajo. Será un placer servirte y no te arrepentirás de elegirme como tu Chef en tu próxima visita a Costa Rica 🇨🇷. ¡Disfruta!',
+    'about.signature': 'Pura Vida y Bendiciones,<strong>Marcos Mena Viales</strong>Chef Privado · Quepos – Manuel Antonio, Costa Rica',
     'about.btnReserve': 'RESERVAR CON CHEF MARCOS',
     'about.btnFb': 'SEGUIR EN FACEBOOK',
 
@@ -371,6 +378,37 @@ document.addEventListener('DOMContentLoaded', () => {
     'srv.category': 'Experiencia Gastronómica en Villa',
     'srv.reserveThis': 'RESERVAR ESTE SERVICIO',
     'srv.exploreMenu': 'EXPLORAR MENÚ COMPLETO',
+
+    // Reference Pricing Card
+    'pricing.header': 'Tarifas de Referencia del Servicio',
+    'pricing.breakfastOnly': 'Solo Desayuno',
+    'pricing.lunchOnly': 'Solo Almuerzo',
+    'pricing.dinnerOnly': 'Solo Cena',
+    'pricing.fullDay': 'Servicio Día Completo (Desayuno, Almuerzo y Cena)',
+    'pricing.eventsBase': 'Servicio de Chef para Eventos / Celebraciones',
+    'pricing.bartenderBase': 'Servicio Privado de Bartender y Mixología',
+    'pricing.groceryBase': 'Coordinación y Compras de Abastecimiento',
+    'pricing.from125': 'Desde $125',
+    'pricing.from135': 'Desde $135',
+    'pricing.customQuote': 'Cotización Personalizada',
+    'pricing.disclaimer': '* Los precios mostrados son tarifas de referencia del servicio y pueden variar según la cantidad de huéspedes, el menú seleccionado, ingredientes especiales, ubicación de la villa y requerimientos del evento. El costo de los alimentos/compras se cotiza aparte o al confirmar el menú.',
+
+    // Service: Full Day
+    'srv.fd.title': 'Servicio de Chef Día Completo',
+    'srv.fd.heroDesc': 'Disfruta libertad total en tus vacaciones desde el amanecer hasta la noche. El Chef Marcos Mena se encarga de tu desayuno, almuerzo junto a la piscina y cena gourmet al atardecer en una experiencia completa.',
+    'srv.fd.heroCta': 'RESERVAR SERVICIO DÍA COMPLETO',
+    'srv.fd.sub': 'De Sol a Sol en tu Villa',
+    'srv.fd.h2': 'Tu Chef Privado Dedicado Todo el Día',
+    'srv.fd.lead': '¿Por qué preocuparte por cocinar en vacaciones? Nuestro Servicio de Día Completo lleva la gastronomía de hotel cinco estrellas directamente a tu villa, cubriendo las tres comidas diarias con menús a la medida.',
+    'srv.fd.p1': 'Comienza la mañana con café costarricense recién chorreado, frutas tropicales frescas y Gallo Pinto o panqueques gourmet. Al mediodía disfruta ceviche fresco del Pacífico, brochetas a la parrilla, tacos o ensaladas junto a la piscina. Al caer el atardecer en Manuel Antonio, disfruta una cena de varios tiempos con pesca del día, cortes prime y postres flameados en vivo.',
+    'srv.fd.p2': 'Nos encargamos del 100% de las compras, coordinación diaria del menú, montaje de mesa, servicio y limpieza impecable de la cocina después de cada comida, para que solo te dediques a disfrutar Costa Rica.',
+    'srv.fd.f1t': 'Las 3 Comidas Incluidas (Desayuno, Almuerzo y Cena)',
+    'srv.fd.f1d': 'Coordinación impecable desde el café de la mañana hasta el postre nocturno, adaptada a tu horario.',
+    'srv.fd.f2t': 'Mejor Tarifa que Reservas Individuales',
+    'srv.fd.f2d': 'Combina los tres servicios del día con una tarifa preferencial de día completo y atención prioritaria.',
+    'srv.fd.f3t': 'Compras, Servicio y Limpieza Completa',
+    'srv.fd.f3d': 'Selección diaria en Marina Pez Vela y mercados locales, servicio completo a la mesa y cocina impecable.',
+    'srv.fd.cta': 'RESERVAR DÍA COMPLETO',
 
     // Service: Breakfast & Lunch
     'srv.bl.title': 'Desayuno y Almuerzo',
