@@ -158,15 +158,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5b. Auto-sliding TripAdvisor Reviews Carousel
-  const reviewsCarousel = document.getElementById('reviewsCarousel');
-  if (reviewsCarousel) {
-    const track = reviewsCarousel.querySelector('.reviews-track');
-    const cards = reviewsCarousel.querySelectorAll('.review-card');
-    const prevBtn = reviewsCarousel.querySelector('.reviews-prev');
-    const nextBtn = reviewsCarousel.querySelector('.reviews-next');
-    let reviewIdx = 0;
-    let reviewTimer = null;
+  // 5b. Auto-sliding Carousels (TripAdvisor Reviews + Gallery Teaser)
+  function initAutoCarousel(carouselEl, cardSelector, intervalMs) {
+    if (!carouselEl) return;
+    const track = carouselEl.querySelector('.reviews-track');
+    const cards = carouselEl.querySelectorAll(cardSelector);
+    const prevBtn = carouselEl.querySelector('.reviews-prev');
+    const nextBtn = carouselEl.querySelector('.reviews-next');
+    let idx = 0;
+    let timer = null;
 
     function getVisibleCount() {
       if (window.innerWidth <= 640) return 1;
@@ -174,55 +174,58 @@ document.addEventListener('DOMContentLoaded', () => {
       return 3;
     }
 
-    function updateReviewsPosition() {
+    function updatePosition() {
       if (!track || cards.length === 0) return;
       const visible = getVisibleCount();
       const maxIdx = Math.max(0, cards.length - visible);
-      if (reviewIdx > maxIdx) reviewIdx = 0;
-      if (reviewIdx < 0) reviewIdx = maxIdx;
+      if (idx > maxIdx) idx = 0;
+      if (idx < 0) idx = maxIdx;
       const gap = parseFloat(getComputedStyle(track).gap) || 0;
       const step = cards[0].getBoundingClientRect().width + gap;
-      track.style.transform = `translateX(-${reviewIdx * step}px)`;
+      track.style.transform = `translateX(-${idx * step}px)`;
     }
 
-    function nextReview() {
+    function nextCard() {
       const visible = getVisibleCount();
       const maxIdx = Math.max(0, cards.length - visible);
-      reviewIdx = reviewIdx >= maxIdx ? 0 : reviewIdx + 1;
-      updateReviewsPosition();
+      idx = idx >= maxIdx ? 0 : idx + 1;
+      updatePosition();
     }
 
-    function prevReview() {
+    function prevCard() {
       const visible = getVisibleCount();
       const maxIdx = Math.max(0, cards.length - visible);
-      reviewIdx = reviewIdx <= 0 ? maxIdx : reviewIdx - 1;
-      updateReviewsPosition();
+      idx = idx <= 0 ? maxIdx : idx - 1;
+      updatePosition();
     }
 
-    function startReviewsAuto() {
-      stopReviewsAuto();
-      reviewTimer = setInterval(nextReview, 4500);
+    function startAuto() {
+      stopAuto();
+      timer = setInterval(nextCard, intervalMs);
     }
 
-    function stopReviewsAuto() {
-      if (reviewTimer) {
-        clearInterval(reviewTimer);
-        reviewTimer = null;
+    function stopAuto() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
       }
     }
 
-    if (nextBtn) nextBtn.addEventListener('click', () => { nextReview(); startReviewsAuto(); });
-    if (prevBtn) prevBtn.addEventListener('click', () => { prevReview(); startReviewsAuto(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { nextCard(); startAuto(); });
+    if (prevBtn) prevBtn.addEventListener('click', () => { prevCard(); startAuto(); });
 
-    reviewsCarousel.addEventListener('mouseenter', stopReviewsAuto);
-    reviewsCarousel.addEventListener('mouseleave', startReviewsAuto);
-    reviewsCarousel.addEventListener('touchstart', stopReviewsAuto, { passive: true });
-    reviewsCarousel.addEventListener('touchend', startReviewsAuto, { passive: true });
-    window.addEventListener('resize', updateReviewsPosition);
+    carouselEl.addEventListener('mouseenter', stopAuto);
+    carouselEl.addEventListener('mouseleave', startAuto);
+    carouselEl.addEventListener('touchstart', stopAuto, { passive: true });
+    carouselEl.addEventListener('touchend', startAuto, { passive: true });
+    window.addEventListener('resize', updatePosition);
 
-    updateReviewsPosition();
-    startReviewsAuto();
+    updatePosition();
+    startAuto();
   }
+
+  initAutoCarousel(document.getElementById('reviewsCarousel'), '.review-card', 4500);
+  initAutoCarousel(document.getElementById('galleryTeaserCarousel'), '.gallery-teaser-card', 4200);
 
   // 6. Reservation Form to WhatsApp serializer
   const reserveForm = document.getElementById('reservationForm');
@@ -428,6 +431,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'gallery.tabDishes': 'Obras Culinarias',
     'gallery.tabGuests': 'Nuestros Queridos Clientes',
     'gallery.teaserTitle': 'Momentos con Nuestros Queridos Clientes y Platillos',
+    'gallery.teaserSub': 'Momentos en Manuel Antonio',
     'gallery.teaserAction': 'Ver Galería Completa →',
     'gallery.teaserMore': 'Ver Todas',
 

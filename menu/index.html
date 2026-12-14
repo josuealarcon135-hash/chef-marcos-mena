@@ -28,16 +28,6 @@
   <!-- Site Header -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="index.html" class="brand-logo">
-        <div class="brand-avatar">
-          <img src="assets/images/chef_marcos_pool_avatar.jpg" alt="Chef Marcos Mena">
-        </div>
-        <div class="brand-text">
-          <span class="brand-title">Chef Marcos Mena</span>
-          <span class="brand-subtitle" data-i18n="brand.subtitle">Executive Private Chef · Costa Rica</span>
-        </div>
-      </a>
-
       <nav class="main-nav">
         <ul class="nav-links">
           <li><a href="index.html" data-i18n="nav.home">Home</a></li>
@@ -828,37 +818,53 @@
       </div>
 
       <div class="reviews-cta-wrap">
-        <a href="gallery.html#guests" class="gallery-teaser-strip">
-          <div class="gallery-teaser-header">
-            <span class="gallery-teaser-title" data-i18n="gallery.teaserTitle">Moments With Our Cherished Guests & Dishes</span>
-            <span class="gallery-teaser-link-text" data-i18n="gallery.teaserAction">View Full Gallery →</span>
+        <div class="reviews-layout gallery-teaser-layout">
+
+          <!-- Left Summary Column -->
+          <div class="reviews-summary gallery-summary">
+            <div class="reviews-summary-title" data-i18n="gallery.tabGuests">Our Cherished Guests</div>
+            <p class="reviews-summary-count" data-i18n="gallery.teaserSub">Moments shared in Manuel Antonio</p>
+            <a href="gallery.html#guests" class="gallery-summary-btn" data-i18n="gallery.teaserAction">View Full Gallery →</a>
           </div>
-          <div class="gallery-teaser-viewport">
-            <div class="gallery-teaser-track">
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/guests/guest_003.jpg" alt="Chef Marcos with guests" loading="lazy"></div>
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/dishes/dish_027.jpg" alt="Live grill seafood and steaks" loading="lazy"></div>
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/guests/guest_022.jpg" alt="Family dinner in Manuel Antonio" loading="lazy"></div>
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/dishes/dish_042.jpg" alt="Gourmet plated dish" loading="lazy"></div>
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/guests/guest_031.jpg" alt="Chef Marcos with villa group" loading="lazy"></div>
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/dishes/dish_029.jpg" alt="Villa breakfast spread" loading="lazy"></div>
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/guests/guest_042.jpg" alt="Tropical cocktails with Chef Marcos" loading="lazy"></div>
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/guests/guest_090.jpg" alt="Luxury villa dinner table" loading="lazy"></div>
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/dishes/dish_034.jpg" alt="Fresh farm eggs breakfast" loading="lazy"></div>
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/guests/guest_084.jpg" alt="Happy couple with Chef Marcos" loading="lazy"></div>
-              <!-- Duplicated set for seamless infinite auto-scroll -->
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/guests/guest_003.jpg" alt="Chef Marcos with guests" loading="lazy"></div>
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/dishes/dish_027.jpg" alt="Live grill seafood and steaks" loading="lazy"></div>
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/guests/guest_022.jpg" alt="Family dinner in Manuel Antonio" loading="lazy"></div>
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/dishes/dish_042.jpg" alt="Gourmet plated dish" loading="lazy"></div>
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/guests/guest_031.jpg" alt="Chef Marcos with villa group" loading="lazy"></div>
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/dishes/dish_029.jpg" alt="Villa breakfast spread" loading="lazy"></div>
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/guests/guest_042.jpg" alt="Tropical cocktails with Chef Marcos" loading="lazy"></div>
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/guests/guest_090.jpg" alt="Luxury villa dinner table" loading="lazy"></div>
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/dishes/dish_034.jpg" alt="Fresh farm eggs breakfast" loading="lazy"></div>
-              <div class="gallery-teaser-thumb"><img src="assets/images/gallery/guests/guest_084.jpg" alt="Happy couple with Chef Marcos" loading="lazy"></div>
+
+          <!-- Right Auto-Sliding Photos Carousel -->
+          <div class="reviews-carousel-wrap" id="galleryTeaserCarousel">
+            <button type="button" class="reviews-nav-btn reviews-prev" aria-label="Previous guest photos">‹</button>
+            <div class="reviews-viewport">
+              <div class="reviews-track">
+                <a href="gallery.html#guests" class="gallery-teaser-card">
+                  <img src="assets/images/gallery/teaser/teaser_01.jpg" alt="Happy family by the pool in Manuel Antonio" loading="lazy">
+                </a>
+                <a href="gallery.html#guests" class="gallery-teaser-card">
+                  <img src="assets/images/gallery/teaser/teaser_02.jpg" alt="Chef Marcos with guests in luxury villa" loading="lazy">
+                </a>
+                <a href="gallery.html#guests" class="gallery-teaser-card">
+                  <img src="assets/images/gallery/teaser/teaser_03.jpg" alt="Friends enjoying Manuel Antonio ocean view" loading="lazy">
+                </a>
+                <a href="gallery.html#guests" class="gallery-teaser-card">
+                  <img src="assets/images/gallery/teaser/teaser_04.jpg" alt="Family gathering on ocean-view deck" loading="lazy">
+                </a>
+                <a href="gallery.html#guests" class="gallery-teaser-card">
+                  <img src="assets/images/gallery/teaser/teaser_05.jpg" alt="Private dinner celebration in Costa Rica" loading="lazy">
+                </a>
+                <a href="gallery.html#guests" class="gallery-teaser-card">
+                  <img src="assets/images/gallery/teaser/teaser_06.jpg" alt="Group getaway in Manuel Antonio" loading="lazy">
+                </a>
+                <a href="gallery.html#guests" class="gallery-teaser-card">
+                  <img src="assets/images/gallery/teaser/teaser_07.jpg" alt="Family smiling inside villa dining room" loading="lazy">
+                </a>
+                <a href="gallery.html#guests" class="gallery-teaser-card">
+                  <img src="assets/images/gallery/teaser/teaser_08.jpg" alt="Family thrilled with gourmet roast platter" loading="lazy">
+                </a>
+                <a href="gallery.html#guests" class="gallery-teaser-card">
+                  <img src="assets/images/gallery/teaser/teaser_09.jpg" alt="Chef Marcos toasting with happy guests" loading="lazy">
+                </a>
+              </div>
             </div>
+            <button type="button" class="reviews-nav-btn reviews-next" aria-label="Next guest photos">›</button>
           </div>
-        </a>
+
+        </div>
       </div>
     </div>
   </section>
