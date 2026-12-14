@@ -390,7 +390,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'title.events': 'Eventos y Celebraciones en Villa — Chef Marcos Mena | Manuel Antonio',
     'title.bartender': 'Bartender y Mixología en Villa — Chef Marcos Mena | Manuel Antonio',
     'title.grocery': 'Compras y Abastecimiento de Villa — Chef Marcos Mena | Manuel Antonio',
-    'title.gallery': 'Fototeca: Platillos y Nuestros Queridos Clientes — Chef Marcos Mena',
+    'title.gallery': 'Fototeca: Nuestros Queridos Clientes y Platillos — Chef Marcos Mena',
 
     // Home — Hero & Welcome
     'hero.title': 'Servicios Exclusivos de Chef Privado',
@@ -483,10 +483,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Gallery Page & Home Teaser
     'gallery.subtitle': 'Fototeca Oficial',
-    'gallery.title': 'PLATILLOS Y NUESTROS QUERIDOS CLIENTES',
+    'gallery.title': 'NUESTROS QUERIDOS CLIENTES Y PLATILLOS',
     'gallery.lead': 'Explora nuestras creaciones culinarias reales en Manuel Antonio y Quepos, y descubre los momentos compartidos con familias y huéspedes de todo el mundo.',
-    'gallery.tabDishes': 'Obras Culinarias',
+    'gallery.tabDishes': 'Nuestros Platillos',
     'gallery.tabGuests': 'Nuestros Queridos Clientes',
+    'gallery.teaserHeading': 'Nuestros Queridos Clientes y Platillos',
     'gallery.teaserTitle': 'Momentos con Nuestros Queridos Clientes y Platillos',
     'gallery.teaserSub': 'Momentos en Manuel Antonio',
     'gallery.teaserAction': 'Ver Galería Completa →',
