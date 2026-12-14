@@ -56,11 +56,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function buildPages(perView) {
       const result = [];
       const maxStart = Math.max(0, slides.length - perView);
-      for (let i = 0; i < slides.length; i += perView) {
-        const start = Math.min(i, maxStart);
-        if (result.length === 0 || result[result.length - 1] !== start) {
-          result.push(start);
-        }
+      // Advance 1 photo/video at a time so 2 remain visible while 1 enters and 1 exits
+      for (let i = 0; i <= maxStart; i += 1) {
+        result.push(i);
       }
       return result;
     }
@@ -87,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const startIdx = pages[currentPage];
       const endIdx = Math.min(slides.length, startIdx + currentPerView);
 
-      // Slide track cleanly
+      // Slide track cleanly by 1 slot at a time
       const shiftPercent = (startIdx * 100) / currentPerView;
       heroTrack.style.transform = `translateX(-${shiftPercent}%)`;
 
@@ -115,14 +113,17 @@ document.addEventListener('DOMContentLoaded', () => {
         visibleVideos.forEach(vid => {
           vid.muted = true;
           vid.loop = currentPerView > 1;
-          vid.currentTime = 0;
           vid.onended = null;
-          const p = vid.play();
-          if (p !== undefined) {
-            p.catch(() => {
-              vid.muted = true;
-              vid.play().catch(() => {});
-            });
+          // Only restart from 0 if the video wasn't already playing (smooth 1-by-1 glide)
+          if (vid.paused) {
+            vid.currentTime = 0;
+            const p = vid.play();
+            if (p !== undefined) {
+              p.catch(() => {
+                vid.muted = true;
+                vid.play().catch(() => {});
+              });
+            }
           }
         });
 
@@ -135,11 +136,12 @@ document.addEventListener('DOMContentLoaded', () => {
             : 12000;
           slideTimer = setTimeout(() => goToPage(currentPage + 1), maxTime);
         } else {
-          // Multi-panel triptych view: let both videos play smoothly, then advance
-          slideTimer = setTimeout(() => goToPage(currentPage + 1), 11000);
+          // Multi-panel triptych view: hold slightly longer on opening dual-video view, then glide 1-by-1
+          const videoDelay = startIdx === 0 ? 9000 : 5500;
+          slideTimer = setTimeout(() => goToPage(currentPage + 1), videoDelay);
         }
       } else {
-        const duration = currentPerView > 1 ? 5500 : 4500;
+        const duration = currentPerView > 1 ? 4200 : 4500;
         slideTimer = setTimeout(() => goToPage(currentPage + 1), duration);
       }
     }
