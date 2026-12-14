@@ -286,17 +286,35 @@ document.addEventListener('DOMContentLoaded', () => {
   initAutoCarousel(document.getElementById('reviewsCarousel'), '.review-card', 4500);
   initAutoCarousel(document.getElementById('galleryTeaserCarousel'), '.gallery-teaser-card', 4200);
 
-  // 6. Reservation Form to WhatsApp serializer
+  // 6. Reservation Form to WhatsApp serializer + Calendar Date Bounds
   const reserveForm = document.getElementById('reservationForm');
+  const startDateInput = document.getElementById('serviceStartDate');
+  const endDateInput = document.getElementById('serviceEndDate');
+
+  if (startDateInput) {
+    const todayIso = new Date().toISOString().split('T')[0];
+    startDateInput.min = todayIso;
+    if (endDateInput) endDateInput.min = todayIso;
+    startDateInput.addEventListener('change', () => {
+      if (endDateInput) {
+        endDateInput.min = startDateInput.value || todayIso;
+        if (endDateInput.value && endDateInput.value < startDateInput.value) {
+          endDateInput.value = startDateInput.value;
+        }
+      }
+    });
+  }
+
   if (reserveForm) {
     reserveForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
       const name = document.getElementById('clientName')?.value.trim();
-      const phone = document.getElementById('clientPhone')?.value.trim();
       const email = document.getElementById('clientEmail')?.value.trim();
       const villa = document.getElementById('villaLocation')?.value.trim();
-      const dates = document.getElementById('serviceDates')?.value.trim();
+      const startDate = startDateInput?.value.trim() || '';
+      const endDate = endDateInput?.value.trim() || '';
+      const dates = endDate && endDate !== startDate ? `${startDate} → ${endDate}` : startDate;
       const adults = document.getElementById('adultsCount')?.value.trim() || '0';
       const children = document.getElementById('childrenCount')?.value.trim() || '0';
       const dietary = document.getElementById('dietaryNotes')?.value.trim() || 'None reported';
@@ -307,11 +325,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const selectedServices = Array.from(serviceCheckboxes).map(cb => cb.value);
       const servicesText = selectedServices.length > 0 ? selectedServices.join(', ') : 'Custom Dining Experience';
 
-      if (!name || !phone || !villa || !dates) {
+      if (!name || !villa || !dates) {
         const lang = localStorage.getItem('chef_marcos_lang') || 'en';
         alert(lang === 'es'
-          ? 'Por favor completa los campos obligatorios (Nombre, Teléfono/WhatsApp, Ubicación de la Villa y Fechas).'
-          : 'Please fill in the required fields (Name, Phone/WhatsApp, Villa Location, and Dates).');
+          ? 'Por favor completa los campos obligatorios (Nombre, Ubicación de la Villa y Fecha de Inicio).'
+          : 'Please fill in the required fields (Name, Villa Location, and Start Date).');
         return;
       }
 
@@ -322,7 +340,6 @@ document.addEventListener('DOMContentLoaded', () => {
         ? `🌟 *NUEVA SOLICITUD DE RESERVA — CHEF PRIVADO* 🌟
 
 👤 *Cliente:* ${name}
-📱 *Teléfono / WhatsApp:* ${phone}
 📧 *Correo:* ${email || 'No proporcionado'}
 🏡 *Villa / Ubicación:* ${villa}
 📅 *Fecha(s) del Servicio:* ${dates}
@@ -335,7 +352,6 @@ document.addEventListener('DOMContentLoaded', () => {
         : `🌟 *NEW PRIVATE CHEF RESERVATION INQUIRY* 🌟
 
 👤 *Client:* ${name}
-📱 *Phone / WhatsApp:* ${phone}
 📧 *Email:* ${email || 'Not provided'}
 🏡 *Villa / Location:* ${villa}
 📅 *Service Date(s):* ${dates}
@@ -523,7 +539,11 @@ document.addEventListener('DOMContentLoaded', () => {
     'reserve.villaPh': 'ej. Villa Punto de Vista, Manuel Antonio',
     'reserve.dates': 'Fecha(s) Deseada(s) del Servicio',
     'reserve.datesPh': 'ej. 15 - 18 Nov, 2026 o fecha única',
+    'reserve.startDate': 'Fecha de Inicio',
+    'reserve.endDate': 'Fecha de Fin (Opcional)',
     'reserve.guests': 'Número de Huéspedes',
+    'reserve.adults': 'Adultos',
+    'reserve.children': 'Niños',
     'reserve.adultsPh': 'Adultos',
     'reserve.childrenPh': 'Niños',
     'reserve.servicesLabel': 'Servicios Deseados',

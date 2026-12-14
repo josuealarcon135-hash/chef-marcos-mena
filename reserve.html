@@ -32,7 +32,7 @@
         <ul class="nav-links">
           <li><a href="index.html" data-i18n="nav.home">Home</a></li>
           <li><a href="index.html#services" data-i18n="nav.services">Services</a></li>
-          <li><a href="menu/pdf-menu.html" data-i18n="nav.menu">Menu</a></li>
+          <li><a href="menu/pdf-menu.html" data-i18n="nav.menu" target="_blank" rel="noopener">Menu</a></li>
           <li><a href="gallery.html" data-i18n="nav.gallery">Gallery</a></li>
           <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
           <li><a href="index.html#faq" data-i18n="nav.faq">FAQ</a></li>
@@ -88,39 +88,48 @@
             <!-- Full Name -->
             <div class="form-group">
               <label for="clientName" class="form-label"><span data-i18n="reserve.name">Full Name</span> <span class="req">*</span></label>
-              <input type="text" id="clientName" class="form-control" placeholder="e.g. Michael Smith" data-i18n-placeholder="reserve.namePh" required>
-            </div>
-
-            <!-- Phone / WhatsApp -->
-            <div class="form-group">
-              <label for="clientPhone" class="form-label"><span data-i18n="reserve.phone">Phone / WhatsApp Number</span> <span class="req">*</span></label>
-              <input type="tel" id="clientPhone" class="form-control" placeholder="+1 (555) 000-0000" data-i18n-placeholder="reserve.phonePh" required>
+              <input type="text" id="clientName" class="form-control" required>
             </div>
 
             <!-- Email -->
             <div class="form-group">
               <label for="clientEmail" class="form-label" data-i18n="reserve.email">Email Address</label>
-              <input type="email" id="clientEmail" class="form-control" placeholder="michael@example.com" data-i18n-placeholder="reserve.emailPh">
+              <input type="email" id="clientEmail" class="form-control">
             </div>
 
             <!-- Villa Location -->
             <div class="form-group">
               <label for="villaLocation" class="form-label"><span data-i18n="reserve.villa">Villa / Rental Location</span> <span class="req">*</span></label>
-              <input type="text" id="villaLocation" class="form-control" placeholder="e.g. Villa Punto de Vista, Manuel Antonio" data-i18n-placeholder="reserve.villaPh" required>
-            </div>
-
-            <!-- Service Dates -->
-            <div class="form-group">
-              <label for="serviceDates" class="form-label"><span data-i18n="reserve.dates">Desired Date(s) of Service</span> <span class="req">*</span></label>
-              <input type="text" id="serviceDates" class="form-control" placeholder="e.g. Nov 15 - 18, 2026 or single date" data-i18n-placeholder="reserve.datesPh" required>
+              <input type="text" id="villaLocation" class="form-control" required>
             </div>
 
             <!-- Guest Count -->
             <div class="form-group">
               <label class="form-label" data-i18n="reserve.guests">Number of Guests</label>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
-                <input type="number" id="adultsCount" class="form-control" placeholder="Adults" data-i18n-placeholder="reserve.adultsPh" min="1" value="4">
-                <input type="number" id="childrenCount" class="form-control" placeholder="Children" data-i18n-placeholder="reserve.childrenPh" min="0" value="0">
+                <div>
+                  <label for="adultsCount" style="display:block; font-size:0.72rem; color:var(--text-muted); margin-bottom:0.25rem;" data-i18n="reserve.adults">Adults</label>
+                  <input type="number" id="adultsCount" class="form-control" min="1" value="4">
+                </div>
+                <div>
+                  <label for="childrenCount" style="display:block; font-size:0.72rem; color:var(--text-muted); margin-bottom:0.25rem;" data-i18n="reserve.children">Children</label>
+                  <input type="number" id="childrenCount" class="form-control" min="0" value="0">
+                </div>
+              </div>
+            </div>
+
+            <!-- Service Dates (Calendar Pickers) -->
+            <div class="form-group full-width">
+              <label class="form-label"><span data-i18n="reserve.dates">Desired Date(s) of Service</span> <span class="req">*</span></label>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+                <div>
+                  <label for="serviceStartDate" style="display:block; font-size:0.72rem; color:var(--text-muted); margin-bottom:0.25rem;" data-i18n="reserve.startDate">Start Date</label>
+                  <input type="date" id="serviceStartDate" class="form-control" required>
+                </div>
+                <div>
+                  <label for="serviceEndDate" style="display:block; font-size:0.72rem; color:var(--text-muted); margin-bottom:0.25rem;" data-i18n="reserve.endDate">End Date (Optional)</label>
+                  <input type="date" id="serviceEndDate" class="form-control">
+                </div>
               </div>
             </div>
 
@@ -170,13 +179,13 @@
             <!-- Dietary Restrictions -->
             <div class="form-group full-width">
               <label for="dietaryNotes" class="form-label" data-i18n="reserve.dietary">Dietary Restrictions, Allergies, or Preferences</label>
-              <input type="text" id="dietaryNotes" class="form-control" placeholder="e.g. 1 Gluten-free guest, 1 Shellfish allergy, loves spicy salsas" data-i18n-placeholder="reserve.dietaryPh">
+              <input type="text" id="dietaryNotes" class="form-control">
             </div>
 
             <!-- Special Requests / Kitchen Details -->
             <div class="form-group full-width">
               <label for="specialRequests" class="form-label" data-i18n="reserve.requests">Special Requests, Celebrations, or Vision</label>
-              <textarea id="specialRequests" class="form-control" placeholder="Tell Chef Marcos about your group, any birthdays or anniversaries, specific favorite dishes, or kitchen details..." data-i18n-placeholder="reserve.requestsPh"></textarea>
+              <textarea id="specialRequests" class="form-control"></textarea>
             </div>
 
             <!-- Submit Button -->
@@ -217,7 +226,7 @@
           <ul class="footer-links">
             <li><a href="index.html" data-i18n="nav.home">Home</a></li>
             <li><a href="index.html#services" data-i18n="nav.services">Services</a></li>
-            <li><a href="menu/pdf-menu.html" data-i18n="footer.gastronomicMenu">Gastronomic Menu</a></li>
+            <li><a href="menu/pdf-menu.html" data-i18n="footer.gastronomicMenu" target="_blank" rel="noopener">Gastronomic Menu</a></li>
             <li><a href="gallery.html" data-i18n="nav.gallery">Gallery</a></li>
             <li><a href="index.html#about" data-i18n="footer.aboutChefMarcos">About Chef Marcos</a></li>
             <li><a href="reserve.html" data-i18n="footer.makeReservation">Make a Reservation</a></li>

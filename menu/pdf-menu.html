@@ -69,133 +69,200 @@
       margin: 0;
     }
 
-    /* Screen UI Header & Floating Toolbar */
+    /* Screen UI Header (Minimal: Reserve + Save to PDF) & PDF-Style Left Sidebar Index */
     .screen-header {
-      position: sticky;
+      position: fixed;
       top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
       z-index: 9999;
-      background: rgba(255, 255, 255, 0.98);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(163, 153, 103, 0.4);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-      padding: 10px 24px;
+      background: #2d292a;
+      border-bottom: 1px solid rgba(196, 177, 121, 0.38);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+      padding: 0 22px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 12px;
-    }
-
-    .header-branding {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .header-logo-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--gold-primary);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'gotham bold', 'Montserrat', Arial, sans-serif;
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: 1px;
-    }
-
-    .header-title-group h1 {
-      font-family: 'gotham bold', 'Montserrat', Arial, sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: #1a1a1a;
-      text-transform: uppercase;
-    }
-
-    .header-title-group p {
-      font-size: 11px;
-      color: var(--gold-dark);
-      font-weight: 600;
-      letter-spacing: 0.03em;
     }
 
     .header-controls {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
-    .page-jump-select {
-      background: #fff;
-      border: 1px solid var(--gold-primary);
-      color: #1a1a1a;
+    .btn-index-toggle {
+      display: none;
+      margin-right: auto;
+      align-items: center;
+      gap: 6px;
       padding: 7px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: transparent;
+      color: #f2e3bb;
+      border: 1px solid rgba(196, 177, 121, 0.55);
       cursor: pointer;
-      outline: none;
     }
 
     .btn-action {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-size: 12px;
+      gap: 7px;
+      padding: 8px 18px;
+      border-radius: 3px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11.5px;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       transition: all 0.2s ease;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      border: none;
+      letter-spacing: 0.09em;
+      border: 1px solid transparent;
+    }
+
+    .btn-reserve {
+      background: var(--gold-primary);
+      color: #ffffff;
+      border-color: var(--gold-primary);
+    }
+
+    .btn-reserve:hover {
+      background: var(--gold-dark);
+      border-color: var(--gold-dark);
+      transform: translateY(-1px);
     }
 
     .btn-print {
-      background: var(--gold-primary);
-      color: #fff;
+      background: transparent;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.55);
     }
 
     .btn-print:hover {
-      background: var(--gold-dark);
+      background: #ffffff;
+      color: #2d292a;
+      border-color: #ffffff;
       transform: translateY(-1px);
     }
 
-    .btn-whatsapp {
-      background: #1e7e34;
-      color: #fff;
+    /* PDF-Style Sidebar Index */
+    .pdf-sidebar {
+      position: fixed;
+      top: 54px;
+      left: 0;
+      bottom: 0;
+      width: 240px;
+      background: #2d292a;
+      border-right: 1px solid rgba(196, 177, 121, 0.28);
+      z-index: 9990;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 16px 0 24px 0;
     }
 
-    .btn-whatsapp:hover {
-      background: #155724;
-      transform: translateY(-1px);
+    .pdf-sidebar-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      padding: 0 18px 12px 18px;
+      border-bottom: 1px solid rgba(196, 177, 121, 0.18);
+      margin-bottom: 8px;
     }
 
-    .btn-back {
-      background: #f0f0f0;
-      color: #333;
+    .pdf-index-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 0 8px;
     }
 
-    .btn-back:hover {
-      background: #e0e0e0;
+    .pdf-index-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 12px;
+      border: none;
+      border-left: 3px solid transparent;
+      border-radius: 3px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.8);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .pdf-index-item:hover {
+      background: rgba(196, 177, 121, 0.14);
+      color: #ffffff;
+    }
+
+    .pdf-index-item.active {
+      background: rgba(196, 177, 121, 0.22);
+      border-left-color: var(--gold-accent);
+      color: #ffffff;
+    }
+
+    .pdf-index-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold-accent);
+      min-width: 18px;
+      opacity: 0.9;
+    }
+
+    .pdf-sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 54px 0 0 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 9985;
+    }
+
+    .pdf-sidebar-backdrop.open {
+      display: block;
     }
 
     /* Booklet Pages Container */
     .booklet-container {
-      max-width: 900px;
-      margin: 30px auto;
-      padding: 0 15px;
+      margin: 0 0 0 240px;
+      padding: 82px 24px 40px 24px;
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 35px;
+    }
+
+    @media (max-width: 1120px) {
+      .btn-index-toggle {
+        display: inline-flex;
+      }
+      .pdf-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.28s ease;
+      }
+      .pdf-sidebar.open {
+        transform: translateX(0);
+      }
+      .booklet-container {
+        margin-left: 0;
+        padding: 74px 12px 30px 12px;
+      }
     }
 
     /* Individual Letter Page (8.5in x 11in) */
@@ -532,6 +599,31 @@
       color: #f2e3bb;
     }
 
+    .cover-menu-band {
+      background: #ffffff;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .cover-menu-band-line {
+      flex: 1;
+      height: 1px;
+      background: var(--gold-hairline);
+    }
+
+    .cover-menu-band-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.42em;
+      padding-left: 0.42em;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+    }
+
     .cover-bottom-photo {
       flex: 1;
       overflow: hidden;
@@ -542,14 +634,14 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center center;
       display: block;
     }
 
     .cover-tagline-bar {
-      background: #ffffff;
+      background: var(--gold-primary);
       padding: 10px 20px;
       text-align: center;
-      border-top: 1px solid var(--gold-hairline);
     }
 
     .cover-tagline-bar p {
@@ -557,7 +649,7 @@
       font-size: 9px;
       font-weight: 700;
       letter-spacing: 0.16em;
-      color: var(--gold-dark);
+      color: #ffffff;
       text-transform: uppercase;
     }
 
@@ -867,7 +959,10 @@
       body {
         background: #ffffff !important;
       }
-      .screen-header {
+      .screen-header,
+      .pdf-sidebar,
+      .pdf-sidebar-backdrop,
+      .btn-index-toggle {
         display: none !important;
       }
       .booklet-container {
@@ -910,54 +1005,46 @@
 </head>
 <body>
 
-  <!-- Screen Navigation & Action Bar -->
+  <!-- Minimal Top Action Bar (Reserve + Save to PDF only) -->
   <header class="screen-header">
-    <div class="header-branding">
-      <div class="header-logo-badge">M</div>
-      <div class="header-title-group">
-        <h1>Chef Marcos Mena — Gastronomic Menu</h1>
-        <p>15-Page Bespoke Luxury Booklet · Manuel Antonio & Quepos</p>
-      </div>
-    </div>
+    <button type="button" class="btn-index-toggle" id="indexToggleBtn" aria-label="Open menu index">
+      <span>☰</span>
+      <span>Index</span>
+    </button>
 
     <div class="header-controls">
-      <select class="page-jump-select" onchange="jumpToPage(this.value)">
-        <option value="page-1">Page 1: Cover</option>
-        <option value="page-2">Page 2: Breakfast (Desayunos)</option>
-        <option value="page-3">Page 3: Lunch (Almuerzos)</option>
-        <option value="page-4">Page 4: Appetizers & Starters</option>
-        <option value="page-5">Page 5: Dinner (Cenas Signature)</option>
-        <option value="page-6">Page 6: Specials & Poolside Feasts</option>
-        <option value="page-7">Page 7: Kids & Artisanal Desserts</option>
-        <option value="page-8">Page 8: Thematic Nights Directory</option>
-        <option value="page-9">Page 9: Artisanal Pasta Night</option>
-        <option value="page-10">Page 10: Wood-Fired Style Pizza</option>
-        <option value="page-11">Page 11: Poolside BBQ Night</option>
-        <option value="page-12">Page 12: Interactive Taco Bar</option>
-        <option value="page-13">Page 13: Fresh Pacific Sushi</option>
-        <option value="page-14">Page 14: Costa Rican Fiesta Tica</option>
-        <option value="page-15">Page 15: FAQ & Villa Policies</option>
-      </select>
-
-      <button class="btn-action btn-print" onclick="window.print()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-        <span>Print / Save PDF</span>
-      </button>
-
-      <a href="https://wa.me/50660811676?text=Hello%20Chef%20Marcos,%20I%20am%20reviewing%20your%2015-page%20editorial%20menu%20and%20would%20like%20to%20reserve%20a%20private%20chef%20date%20for%20our%20villa." target="_blank" class="btn-action btn-whatsapp">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
-        <span>Book on WhatsApp</span>
-      </a>
-
-      <a href="../reserve.html" class="btn-action btn-whatsapp" style="background: var(--gold-dark, #a39967); border-color: var(--gold-dark, #a39967); color: #fff;">
+      <a href="../reserve.html" class="btn-action btn-reserve">
         <span>Reserve</span>
       </a>
-
-      <a href="../index.html" class="btn-action btn-back">
-        <span>← Main Site</span>
-      </a>
+      <button type="button" class="btn-action btn-print" onclick="window.print()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Save to PDF</span>
+      </button>
     </div>
   </header>
+
+  <!-- PDF-Style Left Sidebar Index -->
+  <div class="pdf-sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="pdf-sidebar" id="pdfSidebar" aria-label="Menu Index">
+    <div class="pdf-sidebar-heading">Menu Index</div>
+    <ul class="pdf-index-list">
+      <li><button type="button" class="pdf-index-item active" data-target="page-1"><span class="pdf-index-num">01</span><span>Cover</span></button></li>
+      <li><button type="button" class="pdf-index-item" data-target="page-2"><span class="pdf-index-num">02</span><span>Breakfast</span></button></li>
+      <li><button type="button" class="pdf-index-item" data-target="page-3"><span class="pdf-index-num">03</span><span>Lunch</span></button></li>
+      <li><button type="button" class="pdf-index-item" data-target="page-4"><span class="pdf-index-num">04</span><span>Appetizers</span></button></li>
+      <li><button type="button" class="pdf-index-item" data-target="page-5"><span class="pdf-index-num">05</span><span>Dinner</span></button></li>
+      <li><button type="button" class="pdf-index-item" data-target="page-6"><span class="pdf-index-num">06</span><span>Specials</span></button></li>
+      <li><button type="button" class="pdf-index-item" data-target="page-7"><span class="pdf-index-num">07</span><span>Kids &amp; Desserts</span></button></li>
+      <li><button type="button" class="pdf-index-item" data-target="page-8"><span class="pdf-index-num">08</span><span>Thematic Nights</span></button></li>
+      <li><button type="button" class="pdf-index-item" data-target="page-9"><span class="pdf-index-num">09</span><span>Pasta Night</span></button></li>
+      <li><button type="button" class="pdf-index-item" data-target="page-10"><span class="pdf-index-num">10</span><span>Pizza Night</span></button></li>
+      <li><button type="button" class="pdf-index-item" data-target="page-11"><span class="pdf-index-num">11</span><span>Barbeque Night</span></button></li>
+      <li><button type="button" class="pdf-index-item" data-target="page-12"><span class="pdf-index-num">12</span><span>Taco Fiesta</span></button></li>
+      <li><button type="button" class="pdf-index-item" data-target="page-13"><span class="pdf-index-num">13</span><span>Sushi Night</span></button></li>
+      <li><button type="button" class="pdf-index-item" data-target="page-14"><span class="pdf-index-num">14</span><span>Fiesta Tica</span></button></li>
+      <li><button type="button" class="pdf-index-item" data-target="page-15"><span class="pdf-index-num">15</span><span>FAQ &amp; Policies</span></button></li>
+    </ul>
+  </aside>
 
   <!-- Booklet Container -->
   <main class="booklet-container">
@@ -978,11 +1065,16 @@
             <p class="cover-subtitle">BESPOKE GASTRONOMIC MENU</p>
             <p class="cover-location">MANUEL ANTONIO & QUEPOS · COSTA RICA</p>
           </div>
+          <div class="cover-menu-band">
+            <span class="cover-menu-band-line"></span>
+            <span class="cover-menu-band-text">MENU</span>
+            <span class="cover-menu-band-line"></span>
+          </div>
           <div class="cover-bottom-photo">
-            <img src="assets/images/chef_villa_pool.jpg" alt="Chef Marcos Mena Luxury Villa Dining by Poolside">
+            <img src="assets/images/hero/hero_10.jpg" alt="Yellowfin Tuna Tartare with Mango and Avocado">
           </div>
           <div class="cover-tagline-bar">
-            <p>PRIVATE VILLA DINING · THEMATIC CULINARY NIGHTS · ARTISANAL TROPICAL CUISINE</p>
+            <p>PRIVATE VILLA DINING · PACIFIC SEAFOOD · AUTHENTIC TROPICAL CUISINE</p>
           </div>
           
         <footer class="page-footer">
@@ -2354,9 +2446,55 @@
     function jumpToPage(pageId) {
       const el = document.getElementById(pageId);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
+        const y = el.getBoundingClientRect().top + window.scrollY - 70;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
       }
     }
+
+    (function initPdfIndex() {
+      const sidebar = document.getElementById('pdfSidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const toggleBtn = document.getElementById('indexToggleBtn');
+      const items = document.querySelectorAll('.pdf-index-item');
+      const pages = document.querySelectorAll('.menu-page');
+
+      function closeSidebar() {
+        if (sidebar) sidebar.classList.remove('open');
+        if (backdrop) backdrop.classList.remove('open');
+      }
+
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', () => {
+          sidebar.classList.toggle('open');
+          if (backdrop) backdrop.classList.toggle('open', sidebar.classList.contains('open'));
+        });
+      }
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      items.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-target');
+          items.forEach(i => i.classList.toggle('active', i === btn));
+          jumpToPage(targetId);
+          closeSidebar();
+        });
+      });
+
+      if ('IntersectionObserver' in window && pages.length > 0) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              items.forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-target') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+
+        pages.forEach(p => observer.observe(p));
+      }
+    })();
   </script>
 </body>
 </html>
