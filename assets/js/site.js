@@ -34,94 +34,151 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Hero Media Slider (Videos sequentially -> Photos auto-cycling -> loop)
+  // 2. Hero Media Slider (3-Panel Triptych on Desktop, 2-Panel on Tablet, Full-Screen 1-Up on Mobile)
+  const heroTrack = document.getElementById('heroSliderTrack');
   const slides = document.querySelectorAll('.hero-slider-section .slide-item');
-  const dots = document.querySelectorAll('.slider-indicators .indicator-dot');
+  const indicatorsWrap = document.getElementById('heroIndicators');
   const btnPrev = document.querySelector('.slider-prev');
   const btnNext = document.querySelector('.slider-next');
 
-  if (slides.length > 0) {
-    let currentSlide = 0;
-    let photoTimer = null;
-    const PHOTO_DURATION = 4500; // 4.5 seconds per photo
+  if (heroTrack && slides.length > 0) {
+    let currentPage = 0;
+    let pages = [];
+    let currentPerView = 0;
+    let slideTimer = null;
 
-    function showSlide(index) {
-      if (photoTimer) {
-        clearTimeout(photoTimer);
-        photoTimer = null;
+    function getHeroPerView() {
+      if (window.innerWidth <= 768) return 1;
+      if (window.innerWidth <= 1024) return 2;
+      return 3;
+    }
+
+    function buildPages(perView) {
+      const result = [];
+      const maxStart = Math.max(0, slides.length - perView);
+      for (let i = 0; i < slides.length; i += perView) {
+        const start = Math.min(i, maxStart);
+        if (result.length === 0 || result[result.length - 1] !== start) {
+          result.push(start);
+        }
+      }
+      return result;
+    }
+
+    function renderDots() {
+      if (!indicatorsWrap) return;
+      indicatorsWrap.innerHTML = '';
+      pages.forEach((_, pIdx) => {
+        const dot = document.createElement('span');
+        dot.className = 'indicator-dot' + (pIdx === currentPage ? ' active' : '');
+        dot.addEventListener('click', () => goToPage(pIdx));
+        indicatorsWrap.appendChild(dot);
+      });
+    }
+
+    function goToPage(pageIdx) {
+      if (slideTimer) {
+        clearTimeout(slideTimer);
+        slideTimer = null;
       }
 
+      if (pages.length === 0) return;
+      currentPage = ((pageIdx % pages.length) + pages.length) % pages.length;
+      const startIdx = pages[currentPage];
+      const endIdx = Math.min(slides.length, startIdx + currentPerView);
+
+      // Slide track cleanly
+      const shiftPercent = (startIdx * 100) / currentPerView;
+      heroTrack.style.transform = `translateX(-${shiftPercent}%)`;
+
+      // Update indicator dots
+      if (indicatorsWrap) {
+        indicatorsWrap.querySelectorAll('.indicator-dot').forEach((d, idx) => {
+          d.classList.toggle('active', idx === currentPage);
+        });
+      }
+
+      // Manage video playback for visible vs off-screen slides
+      let visibleVideos = [];
       slides.forEach((s, idx) => {
-        s.classList.toggle('active', idx === index);
         const vid = s.querySelector('video');
-        if (vid) {
+        if (!vid) return;
+        if (idx >= startIdx && idx < endIdx) {
+          visibleVideos.push(vid);
+        } else {
           vid.pause();
+          vid.onended = null;
         }
       });
 
-      dots.forEach((d, idx) => {
-        d.classList.toggle('active', idx === index);
-      });
-
-      currentSlide = index;
-      const activeSlide = slides[currentSlide];
-      const video = activeSlide.querySelector('video');
-
-      if (video) {
-        video.currentTime = 0;
-        const playPromise = video.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(() => {
-            // If autoplay was blocked with audio, ensure muted and retry
-            video.muted = true;
-            video.play().catch(() => {});
-          });
-        }
-
-        // Listen for video end
-        video.onended = () => {
-          nextSlide();
-        };
-
-        // Fallback in case video metadata or onended event doesn't fire
-        const maxVideoTime = (video.duration && !isNaN(video.duration) && video.duration > 0)
-          ? (video.duration + 1) * 1000
-          : 12000;
-        photoTimer = setTimeout(() => {
-          if (currentSlide === index && slides[index].querySelector('video')) {
-            nextSlide();
+      if (visibleVideos.length > 0) {
+        visibleVideos.forEach(vid => {
+          vid.muted = true;
+          vid.loop = currentPerView > 1;
+          vid.currentTime = 0;
+          vid.onended = null;
+          const p = vid.play();
+          if (p !== undefined) {
+            p.catch(() => {
+              vid.muted = true;
+              vid.play().catch(() => {});
+            });
           }
-        }, maxVideoTime);
+        });
 
+        if (currentPerView === 1) {
+          // Single-slide mobile view: advance when the active video finishes
+          const activeVid = visibleVideos[0];
+          activeVid.onended = () => goToPage(currentPage + 1);
+          const maxTime = (activeVid.duration && !isNaN(activeVid.duration) && activeVid.duration > 0)
+            ? (activeVid.duration + 1) * 1000
+            : 12000;
+          slideTimer = setTimeout(() => goToPage(currentPage + 1), maxTime);
+        } else {
+          // Multi-panel triptych view: let both videos play smoothly, then advance
+          slideTimer = setTimeout(() => goToPage(currentPage + 1), 11000);
+        }
       } else {
-        // It's a photo slide - auto advance after PHOTO_DURATION
-        photoTimer = setTimeout(() => {
-          nextSlide();
-        }, PHOTO_DURATION);
+        const duration = currentPerView > 1 ? 5500 : 4500;
+        slideTimer = setTimeout(() => goToPage(currentPage + 1), duration);
       }
     }
 
-    function nextSlide() {
-      const nextIndex = (currentSlide + 1) % slides.length;
-      showSlide(nextIndex);
+    function syncHeroLayout() {
+      const newPerView = getHeroPerView();
+      if (newPerView !== currentPerView) {
+        const currentStart = pages[currentPage] || 0;
+        currentPerView = newPerView;
+        pages = buildPages(currentPerView);
+        // Find closest page containing currentStart
+        let bestPage = 0;
+        for (let i = 0; i < pages.length; i++) {
+          if (pages[i] <= currentStart) bestPage = i;
+        }
+        currentPage = bestPage;
+        renderDots();
+        goToPage(currentPage);
+      }
     }
 
-    function prevSlide() {
-      const prevIndex = (currentSlide - 1 + slides.length) % slides.length;
-      showSlide(prevIndex);
-    }
+    if (btnNext) btnNext.addEventListener('click', () => goToPage(currentPage + 1));
+    if (btnPrev) btnPrev.addEventListener('click', () => goToPage(currentPage - 1));
 
-    if (btnNext) btnNext.addEventListener('click', nextSlide);
-    if (btnPrev) btnPrev.addEventListener('click', prevSlide);
+    // Touch swipe support on mobile
+    let touchStartX = 0;
+    heroTrack.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    heroTrack.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 45) {
+        if (dx < 0) goToPage(currentPage + 1);
+        else goToPage(currentPage - 1);
+      }
+    }, { passive: true });
 
-    dots.forEach((dot, idx) => {
-      dot.addEventListener('click', () => {
-        showSlide(idx);
-      });
-    });
-
-    // Start with slide 0 (first fire video)
-    showSlide(0);
+    window.addEventListener('resize', syncHeroLayout);
+    syncHeroLayout();
   }
 
   // 3. Touch support for 3D Card Flip
